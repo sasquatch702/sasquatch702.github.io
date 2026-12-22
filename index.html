@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahir Castrejon | Robotics</title>
+<meta name="description" content="Robotics projects and experiments by Zahir Castrejon. Watch Quarry-Bot dig, follow Gamma-Bot through a radiation survey, and compare rover and cable robot controllers.">
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:830px; padding:22px 24px; font:18px/1.36 "Times New Roman",Times,serif; background:white; color:#17171c}
+a {color:#0000bb; text-underline-offset:2px}
+a:visited {color:#551a8b}
+a:hover {color:#a00000}
+a:focus-visible {outline:2px dashed #a00000; outline-offset:3px}
+header {display:flex; justify-content:space-between; align-items:center; padding:0 0 11px; gap:10px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:36px; line-height:1.14; color:#151546}
+header p {font-size:19px; margin-top:3px}
+svg {width:131px; flex:none}
+nav {display:flex; flex-wrap:wrap; justify-content:center; gap:5px 14px; padding:6px; background:#eeeef5; border-top:2px solid #1e2156; border-bottom:1px solid #9090a2; font-size:17px}
+nav span {color:#838398}
+.intro {margin:17px 0 20px}
+h2 {color:#171748; font-size:23px; line-height:1.15; padding-bottom:4px; border-bottom:1px solid #8e8ea0}
+article {display:grid; grid-template-columns:176px 1fr; align-items:center; gap:19px; padding:15px 0; border-bottom:1px dotted #aaa}
+article:last-child {border:0; padding-bottom:22px}
+h3 {font-size:20px; line-height:1.15}
+article p {margin:4px 0 6px}
+.links {display:flex; flex-wrap:wrap; gap:3px 15px; font-size:16px}
+.photo {display:block; position:relative; border:1px solid #626272; padding:2px; background:#fff}
+.photo:hover {border-color:#0000bb}
+img {width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:#eeeef5}
+time {position:absolute; bottom:3px; right:3px; font:12px/1.45 Arial,sans-serif; padding:0 4px; background:#12121c; color:#fff}
+ul {padding-left:21px; margin:12px 0 22px}
+li {margin:6px 0}
+footer {border-top:2px solid #1e2156; padding:9px 0 16px; display:flex; justify-content:space-between; gap:12px; font-size:15px}
+@media(max-width:600px) {
+ body {padding:15px; font-size:17px}
+ h1 {font-size:clamp(23px,6.7vw,32px)}
+ header p {font-size:16px}
+ svg {width:23%}
+ nav {gap:4px 10px; font-size:16px}
+ nav span {display:none}
+ article {grid-template-columns:32% 1fr; gap:8px 13px; align-items:start}
+ article div {display:contents}
+ h3 {align-self:center; font-size:19px}
+ article p,.links {grid-column:1/-1; margin:0}
+ .links {gap:6px 14px}
+ time {font-size:11px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div><h1>Zahir Castrejon</h1><p>Robotics &amp; Control Systems</p></div>
+  <svg aria-hidden="true" viewBox="0 0 74 40" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="wheel">
+        <path fill="#161937" d="M3 0h8v2h2v2h1v7h-2v2H2v-2H0V4h1V2h2z"/>
+        <path fill="#a7abc3" d="M5 3h4v1h2v5H9v1H5V9H3V4h2z"/>
+        <path fill="#3e425f" d="M5 5h4v3H5z"/>
+      </g>
+    </defs>
+    <path fill="#babed1" d="M0 36h74v1H0zM3 33h3v1H3zm59 6h5v1h-5zm-52 0h10v1H10zm56-6h2v1h-2z"/>
+    <path fill="#161937" d="M17 17V7h1v10h6v-3h12v3h7V5h4v12h9v4h6v6H11V16h6zM37 1h17v7H37z"/>
+    <path fill="#d6dbea" d="M39 2h14v4H39zM44 9h1v7h-1zM26 15h8v2h-8zM14 18h40v3H14z"/>
+    <path fill="#161937" d="M41 3h3v3h-3zm7 0h3v3h-3zM20 22h1v5h-1z"/>
+    <path fill="#e8a52c" d="M13 21h41v4H13zM56 22h4v3h-4zM16 6h3v2h-3z"/>
+    <path fill="#fff4a1" d="M14 21h39v1H14z"/>
+    <path fill="#424566" d="M33 22h1v3h-1zm3 0h1v3h-1zm3 0h1v3h-1z"/>
+    <use href="#wheel" x="9" y="23"/><use href="#wheel" x="29" y="23"/><use href="#wheel" x="49" y="23"/>
+  </svg>
+</header>
+<nav aria-label="Main">
+  <a href="#projects">Projects</a><span aria-hidden="true">|</span>
+  <a href="#experiments">Experiments</a><span aria-hidden="true">|</span>
+  <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a><span aria-hidden="true">|</span>
+  <a href="https://github.com/sasquatch702">GitHub</a>
+</nav>
+<main>
+<p class="intro">I build cable-driven robots and rovers. At the University of Nevada, Las Vegas, I’ve been working on how to control a suspended tool as it digs into soil or carries a detector over a survey area. Here are a few of my experiments, from simulation to outdoor tests.</p>
+<section id="projects">
+<h2>Robotics projects</h2>
+<article>
+  <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds"><img src="https://i.ytimg.com/vi/3qI46oI5RwY/hqdefault.jpg" alt="Outdoor excavation test"><time datetime="PT1M46S">1:46</time></a>
+  <div>
+    <h3>Quarry-Bot</h3>
+    <p>For lunar excavation, we built a mobile dragline that pulls a bucket through soil with cables. The outdoor tests show the digging cycle and how the base moves between sites.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=3qI46oI5RwY">Outdoor excavation</a><a href="https://www.youtube.com/watch?v=oAGKIKAtF8M">Mobile base</a><a href="https://nasa.epscorspo.nevada.edu/wp-content/uploads/2026/04/Zahir-Castrejon_Poster.pdf">Poster (PDF)</a></div>
+  </div>
+</article>
+<article>
+  <a class="photo" href="https://www.youtube.com/watch?v=L0_oGMatv00" aria-label="Watch the survey robot, 58 seconds"><img src="https://i.ytimg.com/vi/L0_oGMatv00/hqdefault.jpg" alt="Cable-driven survey robot"><time datetime="PT58S">0:58</time></a>
+  <div>
+    <h3>Gamma-Bot</h3>
+    <p>Detector height affects radiation readings. We used overhead cables to move a detector along repeatable survey paths at a controlled height and speed.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=L0_oGMatv00">Survey demo</a><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Cesium trial</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
+  </div>
+</article>
+<article>
+  <a class="photo" href="https://www.youtube.com/watch?v=d-BYktginwE" aria-label="Watch K10 Mini’s swim gait, 55 seconds"><img src="https://i.ytimg.com/vi/d-BYktginwE/hqdefault.jpg" alt="K10 Mini rover gait test"><time datetime="PT55S">0:55</time></a>
+  <div>
+    <h3>K10 Mini rover</h3>
+    <p>How does a rover move when its wheels steer independently? These two runs show the difference between four-wheel driving and a swimming gait.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=d-BYktginwE">Swim gait</a><a href="https://www.youtube.com/watch?v=cG_c16PabzM">Four-wheel driving</a></div>
+  </div>
+</article>
+<article>
+  <a class="photo" href="https://www.youtube.com/watch?v=ufcEntpyTrA" aria-label="Watch the virtual and physical robots, 1 minute 39 seconds"><img src="https://i.ytimg.com/vi/ufcEntpyTrA/hqdefault.jpg" alt="Virtual and physical cable robots side by side"><time datetime="PT1M39S">1:39</time></a>
+  <div>
+    <h3>Virtual reality for cable robots</h3>
+    <p>I put the virtual model and the physical robot side by side so you can follow the suspended platform in both views as it moves.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">Side-by-side video</a><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a></div>
+  </div>
+</article>
+</section>
+<section id="experiments">
+<h2>Control experiments</h2>
+<ul>
+  <li>Square path tracking with nonlinear model predictive control (NMPC) &mdash; <a href="https://www.youtube.com/watch?v=W5_kgPq35nk">no cable model</a>, <a href="https://www.youtube.com/watch?v=qK8kvc9vAus">10 segments</a> or <a href="https://www.youtube.com/watch?v=0Y9vvSz2m3Y">15 segments</a>.</li>
+  <li>Reinforcement learning on the same path &mdash; <a href="https://www.youtube.com/watch?v=jDSWMQd4s6A">simulation vs. hardware</a>.</li>
+  <li>Stability with a 5.77 kg load &mdash; safety controller <a href="https://www.youtube.com/watch?v=6e8LSbmzUJk">on</a> or <a href="https://www.youtube.com/watch?v=PcqXBaOD0KU">off</a>.</li>
+  <li>Swing control from 50&deg; &mdash; <a href="https://www.youtube.com/watch?v=E2T56QSMOa8">model predictive control</a> and <a href="https://www.youtube.com/watch?v=RegucBjnUHo">linear quadratic regulation</a>.</li>
+</ul>
+</section>
+</main>
+<footer><span>Zahir Castrejon &middot; December 2026</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
