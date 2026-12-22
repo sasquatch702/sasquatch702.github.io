@@ -47,6 +47,28 @@ footer {border-top:2px solid #1e2156; padding:9px 0 16px; display:flex; justify-
  .links {gap:6px 14px}
  time {font-size:11px}
 }
+section {scroll-margin-top:10px}
+.note {margin:9px 0 15px; font-size:16px}
+#motion,summary {color:#0000bb; text-decoration:underline; cursor:pointer; font:inherit}
+#motion {border:none; padding:0; background:none}
+details {margin-top:5px; font-size:16px}
+video {width:100%; max-width:544px; display:block; margin:7px 0}
+.gallery {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:0 0 26px}
+figure {margin:0}
+figure a:first-child {display:block; border:1px solid #aaa}
+figure img {aspect-ratio:16/10; object-fit:contain; background:#fff; height:auto}
+figcaption {margin-top:6px; font-size:16px}
+#publications h3 {font-size:18px; margin-top:15px}
+#publications ul {margin:8px 0 20px}
+#publications li {margin-bottom:10px}
+#publications span {font-size:16px; color:#34343a}
+@media(max-width:600px){
+  .gallery {grid-template-columns:1fr}
+  details {grid-column:1/-1}
+  nav {column-gap:14px}
+  article {grid-template-columns:32% minmax(0,1fr)}
+  h3 {overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body id="top">
@@ -73,11 +95,13 @@ footer {border-top:2px solid #1e2156; padding:9px 0 16px; display:flex; justify-
 <nav aria-label="Main">
   <a href="#projects">Projects</a><span aria-hidden="true">|</span>
   <a href="#experiments">Experiments</a><span aria-hidden="true">|</span>
+  <a href="#builds">Simulations &amp; builds</a><span aria-hidden="true">|</span>
+  <a href="#publications">Publications</a><span aria-hidden="true">|</span>
   <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a><span aria-hidden="true">|</span>
   <a href="https://github.com/sasquatch702">GitHub</a>
 </nav>
 <main>
-<p class="intro">I build cable-driven robots and rovers. At the University of Nevada, Las Vegas, I’ve been working on how to control a suspended tool as it digs into soil or carries a detector over a survey area. Here are a few of my experiments, from simulation to outdoor tests.</p>
+<p class="intro">I build cable-driven robots, rovers and aerial grippers. At the University of Nevada, Las Vegas, I’ve been working on how to control a suspended tool as it digs into soil or carries a detector over a survey area. My latest work tests <a href="#rl">reinforcement learning on a cable robot</a>.</p>
 <section id="projects">
 <h2>Robotics projects</h2>
 <article>
@@ -88,12 +112,12 @@ footer {border-top:2px solid #1e2156; padding:9px 0 16px; display:flex; justify-
     <div class="links"><a href="https://www.youtube.com/watch?v=3qI46oI5RwY">Outdoor excavation</a><a href="https://www.youtube.com/watch?v=oAGKIKAtF8M">Mobile base</a><a href="https://nasa.epscorspo.nevada.edu/wp-content/uploads/2026/04/Zahir-Castrejon_Poster.pdf">Poster (PDF)</a></div>
   </div>
 </article>
-<article>
-  <a class="photo" href="https://www.youtube.com/watch?v=L0_oGMatv00" aria-label="Watch the survey robot, 58 seconds"><img src="https://i.ytimg.com/vi/L0_oGMatv00/hqdefault.jpg" alt="Cable-driven survey robot"><time datetime="PT58S">0:58</time></a>
+<article id="gamma-bot">
+  <a class="photo" href="https://www.youtube.com/watch?v=sL0j-KWvoO4" aria-label="Watch Gamma-Bot in virtual reality and in the lab, 1 minute 30 seconds"><img src="https://i.ytimg.com/vi/sL0j-KWvoO4/hqdefault.jpg" alt="Gamma-Bot in virtual reality and in the lab"><time datetime="PT1M30S">1:30</time></a>
   <div>
-    <h3>Gamma-Bot</h3>
-    <p>Detector height affects radiation readings. We used overhead cables to move a detector along repeatable survey paths at a controlled height and speed.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=L0_oGMatv00">Survey demo</a><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Cesium trial</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
+    <h3>Gamma-Bot &mdash; radiation surveys and virtual reality</h3>
+    <p>Gamma-Bot moves a radiation detector along repeatable paths at a controlled height and speed. The virtual reality interface lets you follow the detector’s motion alongside the physical robot.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">VR vs. hardware</a><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Cesium trial</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
   </div>
 </article>
 <article>
@@ -104,25 +128,112 @@ footer {border-top:2px solid #1e2156; padding:9px 0 16px; display:flex; justify-
     <div class="links"><a href="https://www.youtube.com/watch?v=d-BYktginwE">Swim gait</a><a href="https://www.youtube.com/watch?v=cG_c16PabzM">Four-wheel driving</a></div>
   </div>
 </article>
-<article>
-  <a class="photo" href="https://www.youtube.com/watch?v=ufcEntpyTrA" aria-label="Watch the virtual and physical robots, 1 minute 39 seconds"><img src="https://i.ytimg.com/vi/ufcEntpyTrA/hqdefault.jpg" alt="Virtual and physical cable robots side by side"><time datetime="PT1M39S">1:39</time></a>
+<article id="lunar-rover">
+  <a class="photo" href="https://www.youtube.com/watch?v=_v3Fo0vfsjE" aria-label="Watch the lunar rover obstacle test"><img src="https://i.ytimg.com/vi/_v3Fo0vfsjE/hqdefault.jpg" alt="Lunar rover prototype on loose soil"><time datetime="PT31S">0:31</time></a>
   <div>
-    <h3>Virtual reality for cable robots</h3>
-    <p>I put the virtual model and the physical robot side by side so you can follow the suspended platform in both views as it moves.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">Side-by-side video</a><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a></div>
+    <h3>Lunar rover prototype</h3>
+    <p>In this indoor test, one wheel climbs a rock while the other wheels stay on loose soil. The side view shows how the chassis tilts as the wheel rises.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=_v3Fo0vfsjE">Watch the obstacle test</a></div>
+  </div>
+</article>
+<article id="leg">
+  <a class="photo" href="leg-flight.mp4" aria-label="Open the outdoor LEG flight test"><img src="leg.jpg" alt="Drone with the gripper extended toward a yellow caution sign"><time datetime="PT31S">0:31</time></a>
+  <div>
+    <h3>Lightweight Extending Gripper (LEG)</h3>
+    <p>I built a gripper that extends below a drone using two tape springs and a pinch mechanism. The outdoor trial shows the drone hovering over a caution sign as the gripper reaches down.</p>
+    <div class="links"><a href="https://www.youtube.com/shorts/CIFRKKsIjG0">Pinch mechanism</a><a href="https://www.youtube.com/shorts/W67MzIc6R6o">LEGO prototype</a></div>
+    <details><summary>Play the flight test here</summary><video controls playsinline preload="none" poster="leg.jpg" src="leg-flight.mp4" aria-label="Outdoor flight test with the Lightweight Extending Gripper"></video></details>
   </div>
 </article>
 </section>
 <section id="experiments">
 <h2>Control experiments</h2>
+<article id="rl">
+  <a class="photo" href="https://www.youtube.com/watch?v=jDSWMQd4s6A" aria-label="Watch the reinforcement learning tracking test, 2 minutes 15 seconds"><img src="https://i.ytimg.com/vi/jDSWMQd4s6A/hqdefault.jpg" alt="Square path tracking in simulation and on the cable robot"><time datetime="PT2M15S">2:15</time></a>
+  <div>
+    <h3>Reinforcement learning for cable robots</h3>
+    <p>I tested a reinforcement learning controller on a square path, comparing the physical robot with a simulation that models each cable as ten segments. In a second test, I changed the payload from 10 lb to 5 lb.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=jDSWMQd4s6A">Simulation vs. hardware</a><a href="https://www.youtube.com/watch?v=MkNNQCSRtWg">10 lb to 5 lb payload test</a></div>
+  </div>
+</article>
+<article id="ral">
+  <a class="photo" href="https://www.youtube.com/watch?v=skiv2hkODlE" aria-label="Watch the excavation experiment, 48 seconds"><img src="https://i.ytimg.com/vi/skiv2hkODlE/hqdefault.jpg" alt="Rover-supported excavation with cable tension control"><time datetime="PT48S">0:48</time></a>
+  <div>
+    <h3>Rover stability during excavation</h3>
+    <p>As the bucket lifts soil, cable tension can tip a rover. Our RA-L manuscript describes how we use a control barrier function to keep each rover’s zero moment point inside its support polygon by adjusting cable tensions.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=XJynMMBOFAM">Earth vs. lunar gravity</a><a href="https://www.youtube.com/watch?v=skiv2hkODlE">Excavation test</a><a href="https://www.youtube.com/watch?v=3qLm4ZJ5Oro">Rover tipping during lift</a></div>
+  </div>
+</article>
 <ul>
   <li>Square path tracking with nonlinear model predictive control (NMPC) &mdash; <a href="https://www.youtube.com/watch?v=W5_kgPq35nk">no cable model</a>, <a href="https://www.youtube.com/watch?v=qK8kvc9vAus">10 segments</a> or <a href="https://www.youtube.com/watch?v=0Y9vvSz2m3Y">15 segments</a>.</li>
-  <li>Reinforcement learning on the same path &mdash; <a href="https://www.youtube.com/watch?v=jDSWMQd4s6A">simulation vs. hardware</a>.</li>
   <li>Stability with a 5.77 kg load &mdash; safety controller <a href="https://www.youtube.com/watch?v=6e8LSbmzUJk">on</a> or <a href="https://www.youtube.com/watch?v=PcqXBaOD0KU">off</a>.</li>
   <li>Swing control from 50&deg; &mdash; <a href="https://www.youtube.com/watch?v=E2T56QSMOa8">model predictive control</a> and <a href="https://www.youtube.com/watch?v=RegucBjnUHo">linear quadratic regulation</a>.</li>
 </ul>
 </section>
+<section id="builds">
+<h2>MuJoCo simulations and assembly</h2>
+<p class="note">The simulations play at increased speed. Select an image for a larger view. <button type="button" id="motion" hidden>Pause animations</button></p>
+<div class="gallery">
+  <figure>
+    <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
+    <figcaption><strong>Earth and lunar gravity.</strong> Compare the same bucket path with stability control off (top) and on (bottom). <a href="#ral">RA-L videos</a></figcaption>
+  </figure>
+  <figure>
+    <a href="waypoints.gif"><img loading="lazy" width="688" height="430" src="waypoints.gif" data-still="waypoints.jpg" alt="Eight cables moving a platform inside a rectangular frame in MuJoCo"></a>
+    <figcaption><strong>Eight-cable robot.</strong> Four upper and four lower cables move and rotate the platform through a sequence of target poses in MuJoCo.</figcaption>
+  </figure>
+  <figure>
+    <a href="pulley.gif"><img loading="lazy" width="784" height="516" src="pulley.gif" data-still="pulley.jpg" alt="Animated assembly of the pulley bracket, shackle and pulley on a 25 mm rail"></a>
+    <figcaption><strong>Pulley assembly.</strong> Follow the bracket, shackle and pulley as they fit together on a 25 mm rail.</figcaption>
+  </figure>
+  <figure>
+    <a href="mounts.png"><img loading="lazy" width="1050" height="560" src="mounts.png" alt="Exploded views of the winch, grooved drum, clamps and guide pulley"></a>
+    <figcaption><strong>Winch and pulley mounts.</strong> These exploded views show how the XL330 winch and pulley attach to the frame.</figcaption>
+  </figure>
+</div>
+</section>
+<section id="publications">
+<h2>Publications</h2>
+<h3>Conference papers</h3>
+<ul>
+  <li><a href="https://doi.org/10.1109/IROS61738.2026.11777610">Radiological Site Inspection with Gamma-Bot: An Autonomous Suspended Cable-Driven Parallel Robot</a><br><span>N. Kassai, Z. A. Castrejon, F. C. Palustre, H. Hameed and P. Y. Oh. IEEE/RSJ IROS 2026, pp. 2546–2553.</span></li>
+  <li><a href="https://doi.org/10.1109/AERO66936.2026.11519918">Quarry-Bot: Mobile Telescopic Dragline Robot for Lunar Excavation</a><br><span>Z. A. Castrejon, N. Kassai and P. Y. Oh. IEEE Aerospace Conference 2026, pp. 1–9.</span></li>
+  <li><a href="https://doi.org/10.1109/CCWC67433.2026.11393767">Deep Learning Perception for Quarry-Bot: A Lunar Dragline Excavator</a><br><span>Z. A. Castrejon, N. Kassai, F. Palustre, S. Kim and P. Y. Oh. IEEE CCWC 2026, pp. 959–965. <em>Best Paper</em>.</span></li>
+  <li><a href="https://doi.org/10.1109/ICRA55743.2025.11127900">Quarry-Bot: A Reconfigurable Cable-Suspended Robot for Lunar Site Engineering</a><br><span>Z. A. Castrejon and P. Y. Oh. IEEE ICRA 2025, pp. 13457–13463.</span></li>
+  <li><a href="https://doi.org/10.1109/RO-MAN60168.2024.10731240">Approach of Team Avatar-Hubo to the ANA Avatar XPRIZE Finals</a><br><span>B. Kim, N. Kassai, Z. Castrejon, N. Kosanovic, J. Chagas Vaz and P. Oh. IEEE RO-MAN 2024, pp. 37–42.</span></li>
+  <li><a href="https://doi.org/10.1109/UR61395.2024.10597511">Towards An Intuitive Virtual Reality Interface using Cable-Driven Parallel Robots for Space Exploration</a><br><span>N. Kassai, Z. A. Castrejon and P. Oh. Ubiquitous Robots (UR) 2024, pp. 574–579.</span></li>
+  <li><a href="https://doi.org/10.1109/CCWC57344.2023.10099136">Cable-Driven Parallel Robot for Warehouse Monitoring Tasks</a><br><span>A. Zargari, Z. A. Castrejon, D. Kim and P. Y. Oh. IEEE CCWC 2023, pp. 1085–1090. <em>Best Paper</em>.</span></li>
+</ul>
+<h3>Accepted conference papers</h3>
+<ul>
+  <li>A Mobile Reconfigurable Cable-Driven Parallel Robot for Multi-Zone Autonomous Lunar Excavation<br><span>Z. A. Castrejon, N. Kassai and P. Oh. ICSEng 2026, paper 32.</span></li>
+  <li>Design and Evaluation of Gamma-Bot: a Cable-Driven Parallel Robot for Autonomous Radiological Surveys<br><span>N. Kassai, Z. A. Castrejon, F. Palustre, H. Hameed and P. Oh. ASME IDETC-CIE 2026, paper 194280.</span></li>
+</ul>
+<h3>Poster abstract</h3>
+<ul>
+  <li>Trajectory Planning for a Cable Driven Parallel Robot<br><span>Z. Castrejon. U.S.–Korea Conference 2023, poster MAN P8.</span></li>
+</ul>
+<h3>Submitted manuscripts</h3>
+<ul>
+  <li>Rover Cable Deployment for Lunar Infrastructure With ZMP-Constrained Model Predictive Control<br><span>Z. A. Castrejon, H. Naboulsi, B. Coltin and U. Wong. Submitted to IEEE ICRA 2027.</span></li>
+  <li>Toward Lunar Excavation: ZMP Barrier-Constrained Tension Control of Rover-Supported Cable-Driven Parallel Robots<br><span>Z. A. Castrejon and P. Y. Oh. Submitted to IEEE Robotics and Automation Letters. <a href="#ral">Experiment videos</a>.</span></li>
+</ul>
+</section>
 </main>
 <footer><span>Zahir Castrejon &middot; December 2026</span><a href="#top">Back to top</a></footer>
+<script>
+const control = document.getElementById('motion');
+const loops = document.querySelectorAll('[data-still]');
+function setMotion(play) {
+  for (const item of loops) {
+    item.src = play ? item.parentElement.href : item.dataset.still;
+  }
+  control.textContent = play ? 'Pause animations' : 'Play animations';
+  control.dataset.playing = String(play);
+}
+control.hidden = false;
+setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+control.addEventListener('click', () => setMotion(control.dataset.playing !== 'true'));
+</script>
 </body>
 </html>
