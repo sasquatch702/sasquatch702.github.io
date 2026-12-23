@@ -55,7 +55,7 @@ details {margin-top:5px; font-size:16px}
 video {width:100%; max-width:544px; display:block; margin:7px 0}
 .gallery {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:0 0 26px}
 figure {margin:0}
-figure a:first-child {display:block; border:1px solid #aaa}
+figure > a {display:block; border:1px solid #aaa}
 figure img {aspect-ratio:16/10; object-fit:contain; background:#fff; height:auto}
 figcaption {margin-top:6px; font-size:16px}
 #publications h3 {font-size:18px; margin-top:15px}
@@ -69,6 +69,14 @@ figcaption {margin-top:6px; font-size:16px}
   article {grid-template-columns:32% minmax(0,1fr)}
   h3 {overflow-wrap:anywhere}
 }
+#chrono img {aspect-ratio:16/9}
+#chrono, #eight-cable {margin-bottom:22px;scroll-margin-top:10px}
+#eight-cable p {margin:7px 0 12px}
+#eight-cable img {aspect-ratio:1056/462}
+#eight-cable details {margin-top:7px}
+#builds h3 {margin-bottom:8px}
+#builds .gallery img {aspect-ratio:16/9}
+#builds .gallery:last-child img {aspect-ratio:16/10}
 </style>
 </head>
 <body id="top">
@@ -109,7 +117,7 @@ figcaption {margin-top:6px; font-size:16px}
   <div>
     <h3>Quarry-Bot</h3>
     <p>For lunar excavation, we built a mobile dragline that pulls a bucket through soil with cables. The outdoor tests show the digging cycle and how the base moves between sites.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=3qI46oI5RwY">Outdoor excavation</a><a href="https://www.youtube.com/watch?v=oAGKIKAtF8M">Mobile base</a><a href="https://nasa.epscorspo.nevada.edu/wp-content/uploads/2026/04/Zahir-Castrejon_Poster.pdf">Poster (PDF)</a></div>
+    <div class="links"><a href="https://www.youtube.com/watch?v=3qI46oI5RwY">Outdoor excavation</a><a href="https://www.youtube.com/watch?v=oAGKIKAtF8M">Mobile base</a><a href="#chrono">Chrono digging simulation</a><a href="https://nasa.epscorspo.nevada.edu/wp-content/uploads/2026/04/Zahir-Castrejon_Poster.pdf">Poster (PDF)</a></div>
   </div>
 </article>
 <article id="gamma-bot">
@@ -171,17 +179,40 @@ figcaption {margin-top:6px; font-size:16px}
 </ul>
 </section>
 <section id="builds">
-<h2>MuJoCo simulations and assembly</h2>
-<p class="note">The simulations play at increased speed. Select an image for a larger view. <button type="button" id="motion" hidden>Pause animations</button></p>
+<h2>Simulations and mechanical assembly</h2>
+<p class="note"><a href="#eight-cable">Eight-cable CDPR</a> &middot; <a href="#chrono">Project Chrono</a> &middot; <a href="#rover-sim">Rover simulations</a> &middot; <a href="#assembly">Assembly</a> &middot; <button type="button" id="motion" hidden>Pause animations</button></p>
+<div id="eight-cable">
+  <h3>Eight-cable CDPR in MuJoCo</h3>
+  <p>Four upper cables (teal) and four lower cables (orange) control the platform’s position and orientation. Both MuJoCo cameras show the same nine-waypoint run. Watch the platform turn in place near the bottom of the frame before climbing back up.</p>
+  <figure>
+    <a href="waypoints.gif"><img width="800" height="350" src="waypoints.gif" data-still="waypoints.jpg" alt="Synchronized MuJoCo views of the eight-cable robot and its moving platform"></a>
+    <figcaption>Frame view (left) and platform close-up (right) at twice the simulated speed. <a href="cdpr.mp4">Watch at 1× speed (24 s)</a></figcaption>
+  </figure>
+  <details><summary>Simulation setup and checks</summary>
+    <p>The 0.20 kg platform has six degrees of freedom. The nonlinear model predictive controller updates eight tendon forces at 50 Hz. MuJoCo 3.12.0 integrates the motion at 1 ms intervals.</p>
+    <p>Across 23.72 seconds of simulation, the platform traveled 1.23 m. Cable tensions ranged from 0.35 to 3.67 N within the specified 0.25 to 4 N limits. The model assumes fixed cable exits and ideal tension control. It omits cable stretch, sag, winch dynamics and collisions.</p>
+  </details>
+</div>
+<div id="chrono">
+  <h3>Cable-driven excavation in Project Chrono</h3>
+  <figure>
+    <a href="chrono.gif"><img loading="lazy" width="768" height="432" src="chrono.gif" data-still="chrono.jpg" alt="Four rovers pull a bucket through a pile of simulated soil, with a close-up of the bucket in the upper left"></a>
+    <figcaption>Four rovers support the bucket as it cuts through a pile of soil. The inset shows the grains moving around the cutting edge. This replay runs at 4× speed. <a href="https://www.youtube.com/watch?v=Emy4FX5UrS8">Watch the original Chrono recording</a></figcaption>
+  </figure>
+</div>
+<h3 id="rover-sim">Rover-supported cable robots in MuJoCo</h3>
 <div class="gallery">
   <figure>
-    <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
-    <figcaption><strong>Earth and lunar gravity.</strong> Compare the same bucket path with stability control off (top) and on (bottom). <a href="#ral">RA-L videos</a></figcaption>
+    <a href="rover-lift.gif"><img loading="lazy" width="560" height="316" src="rover-lift.gif" data-still="rover-lift.jpg" alt="Four rover-mounted masts raising a suspended platform in MuJoCo"></a>
+    <figcaption><strong>Platform lift.</strong> As the suspended platform rises, the cables pull on the rover masts. This MuJoCo replay runs at 3× speed. <a href="https://www.youtube.com/watch?v=03oPYPFUPH8">Full simulation</a></figcaption>
   </figure>
   <figure>
-    <a href="waypoints.gif"><img loading="lazy" width="688" height="430" src="waypoints.gif" data-still="waypoints.jpg" alt="Eight cables moving a platform inside a rectangular frame in MuJoCo"></a>
-    <figcaption><strong>Eight-cable robot.</strong> Four upper and four lower cables move and rotate the platform through a sequence of target poses in MuJoCo.</figcaption>
+    <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
+    <figcaption><strong>Earth and lunar gravity.</strong> This accelerated replay from our RA-L study compares the same bucket path with stability control off (top) and on (bottom). <a href="#ral">RA-L videos</a></figcaption>
   </figure>
+</div>
+<h3 id="assembly">Mechanical assembly</h3>
+<div class="gallery">
   <figure>
     <a href="pulley.gif"><img loading="lazy" width="784" height="516" src="pulley.gif" data-still="pulley.jpg" alt="Animated assembly of the pulley bracket, shackle and pulley on a 25 mm rail"></a>
     <figcaption><strong>Pulley assembly.</strong> Follow the bracket, shackle and pulley as they fit together on a 25 mm rail.</figcaption>
