@@ -72,7 +72,7 @@ figcaption {margin-top:6px; font-size:16px}
 #chrono img {aspect-ratio:16/9}
 #chrono, #eight-cable {margin-bottom:22px;scroll-margin-top:10px}
 #eight-cable p {margin:7px 0 12px}
-#eight-cable img {aspect-ratio:1056/462}
+#eight-cable img {aspect-ratio:4/3}
 #eight-cable details {margin-top:7px}
 #builds h3 {margin-bottom:8px}
 #builds .gallery img {aspect-ratio:16/9}
@@ -183,21 +183,21 @@ figcaption {margin-top:6px; font-size:16px}
 <p class="note"><a href="#eight-cable">Eight-cable CDPR</a> &middot; <a href="#chrono">Project Chrono</a> &middot; <a href="#rover-sim">Rover simulations</a> &middot; <a href="#assembly">Assembly</a> &middot; <button type="button" id="motion" hidden>Pause animations</button></p>
 <div id="eight-cable">
   <h3>Eight-cable CDPR in MuJoCo</h3>
-  <p>Four upper cables (teal) and four lower cables (orange) control the platform’s position and orientation. Both MuJoCo cameras show the same nine-waypoint run. Watch the platform turn in place near the bottom of the frame before climbing back up.</p>
+  <p>Four upper cables (teal) and four lower cables (orange) control the platform’s position and orientation. The platform moves through nine waypoints, turns in place near the bottom of the frame and climbs back up.</p>
   <figure>
-    <a href="waypoints.gif"><img width="800" height="350" src="waypoints.gif" data-still="waypoints.jpg" alt="Synchronized MuJoCo views of the eight-cable robot and its moving platform"></a>
-    <figcaption>Frame view (left) and platform close-up (right) at twice the simulated speed. <a href="cdpr.mp4">Watch at 1× speed (24 s)</a></figcaption>
+    <a href="assembly.gif"><img loading="lazy" width="800" height="600" src="assembly.gif" data-still="assembly.jpg" alt="Original MuJoCo assembly camera showing the full XL330 frame and eight cables moving the platform"></a>
+    <figcaption>Original MuJoCo assembly view at 2× speed. <a href="assembly.mp4">Watch at 1× (24 s)</a> &middot; <a href="cdpr.mp4">Compare with the platform close-up</a></figcaption>
   </figure>
   <details><summary>Simulation setup and checks</summary>
-    <p>The 0.20 kg platform has six degrees of freedom. The nonlinear model predictive controller updates eight tendon forces at 50 Hz. MuJoCo 3.12.0 integrates the motion at 1 ms intervals.</p>
+    <p>The 0.20 kg platform has six degrees of freedom. A nonlinear model predictive controller calculated eight cable tensions at 50 Hz. For this replay, MuJoCo 3.3.7 applies those recorded forces to the original <code>eight_cable.xml</code> model and integrates the motion in 1 ms steps.</p>
     <p>Across 23.72 seconds of simulation, the platform traveled 1.23 m. Cable tensions ranged from 0.35 to 3.67 N within the specified 0.25 to 4 N limits. The model assumes fixed cable exits and ideal tension control. It omits cable stretch, sag, winch dynamics and collisions.</p>
   </details>
 </div>
 <div id="chrono">
   <h3>Cable-driven excavation in Project Chrono</h3>
   <figure>
-    <a href="chrono.gif"><img loading="lazy" width="768" height="432" src="chrono.gif" data-still="chrono.jpg" alt="Four rovers pull a bucket through a pile of simulated soil, with a close-up of the bucket in the upper left"></a>
-    <figcaption>Four rovers support the bucket as it cuts through a pile of soil. The inset shows the grains moving around the cutting edge. This replay runs at 4× speed. <a href="https://www.youtube.com/watch?v=Emy4FX5UrS8">Watch the original Chrono recording</a></figcaption>
+    <a href="chrono-dig.gif"><img loading="lazy" width="768" height="432" src="chrono-dig.gif" data-still="chrono-dig.jpg" alt="Four rovers pull a bucket through a pile of simulated soil, with a close-up of the bucket in the upper left"></a>
+    <figcaption>Four rovers support the bucket as it cuts through a pile of soil. The inset shows the grains moving around the cutting edge. The preview runs at 4× speed. <a href="chrono-dig.mp4">Watch at 1× (31 s)</a> &middot; <a href="https://www.youtube.com/watch?v=Emy4FX5UrS8&amp;t=19s">YouTube from 0:19</a></figcaption>
   </figure>
 </div>
 <h3 id="rover-sim">Rover-supported cable robots in MuJoCo</h3>
