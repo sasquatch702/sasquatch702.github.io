@@ -19,7 +19,9 @@ header p {font-size:19px; margin-top:3px}
 svg {width:131px; flex:none}
 nav {display:flex; flex-wrap:wrap; justify-content:center; gap:5px 14px; padding:6px; background:#eeeef5; border-top:2px solid #1e2156; border-bottom:1px solid #9090a2; font-size:17px}
 nav span {color:#838398}
-.intro {margin:17px 0 20px}
+#about {margin:17px 0 21px}
+#about p {margin-top:9px}
+@media(min-width:601px) and (max-width:775px){nav {column-gap:9px}}
 h2 {color:#171748; font-size:23px; line-height:1.15; padding-bottom:4px; border-bottom:1px solid #8e8ea0}
 article {display:grid; grid-template-columns:176px 1fr; align-items:center; gap:19px; padding:15px 0; border-bottom:1px dotted #aaa}
 article:last-child {border:0; padding-bottom:22px}
@@ -72,7 +74,7 @@ figcaption {margin-top:6px; font-size:16px}
 #eight-cable p {margin:7px 0 12px}
 #eight-cable img {aspect-ratio:4/3}
 #eight-cable details {margin-top:7px}
-#builds h3 {margin-bottom:8px}
+#simulations h3 {margin-bottom:8px}
 [hidden] {display:none !important}
 #robot-view {display:block;width:100%;aspect-ratio:4/3;height:auto;touch-action:none;user-select:none;cursor:grab;background:linear-gradient(#263242,#141e2a)}
 #robot-view.dragging {cursor:grabbing}
@@ -88,9 +90,9 @@ figcaption {margin-top:6px; font-size:16px}
 #elapsed {font:14px/1.2 monospace;white-space:nowrap;min-width:13ch;text-align:right}
 #interactive .camera {padding-top:0}
 #camera-help {font-size:16px;margin:0 0 7px}
-#builds .sim-figure {margin:0 0 22px}
-#builds .sim-figure img {aspect-ratio:804/288}
-#builds #comparison img {aspect-ratio:16/9}
+#simulations .sim-figure {margin:0 0 22px}
+#simulations .sim-figure img {aspect-ratio:804/288}
+#simulations #comparison img {aspect-ratio:16/9}
 #tilt-switch {margin-top:5px}
 #view-status {font-size:16px}
 @media(max-width:510px){#interactive button {min-height:36px}#interactive .strip {font-size:15px;gap:5px}#elapsed {font-size:12px} #interactive button:not(.zoom){padding:3px 5px}}
@@ -118,18 +120,24 @@ figcaption {margin-top:6px; font-size:16px}
   </svg>
 </header>
 <nav aria-label="Main">
+  <a href="#about">About</a><span aria-hidden="true">|</span>
   <a href="#projects">Projects</a><span aria-hidden="true">|</span>
   <a href="#experiments">Experiments</a><span aria-hidden="true">|</span>
-  <a href="#builds">Simulations</a><span aria-hidden="true">|</span>
+  <a href="#simulations">Simulations</a><span aria-hidden="true">|</span>
   <a href="#publications">Publications</a><span aria-hidden="true">|</span>
   <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a><span aria-hidden="true">|</span>
   <a href="https://github.com/sasquatch702">GitHub</a>
 </nav>
 <main>
-<p class="intro">I build cable-driven robots, rovers and aerial grippers. At the University of Nevada, Las Vegas, I’ve been working on how to control a suspended tool as it digs into soil or carries a detector over a survey area. My latest work tests <a href="#rl">reinforcement learning on a cable robot</a>.</p>
+<section id="about">
+<h2>About me</h2>
+<p>I’m Zahir Castrejon, a robotics researcher at the University of Nevada, Las Vegas (UNLV). I earned my B.S. in Mechanical Engineering at UNLV in 2023 and successfully defended my Ph.D. dissertation in the same department in November 2026.</p>
+<p>At UNLV’s Drones and Autonomous Systems Lab, I worked with my advisor, Dr. Paul Oh, on <a href="#quarry-bot">Quarry-Bot</a>, a cable-driven robot for lunar excavation. I developed methods to control the bucket as it digs and to estimate how much soil it carries by measuring cable tension.</p>
+<p>During my 2026 internship at NASA Ames Research Center, I designed a cable spool and developed controls to match cable payout to a rover’s motion. I’m now exploring <a href="#rl">reinforcement learning for cable robots</a>.</p>
+</section>
 <section id="projects">
 <h2>Robotics projects</h2>
-<article>
+<article id="quarry-bot">
   <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds"><img src="https://i.ytimg.com/vi/3qI46oI5RwY/hqdefault.jpg" alt="Outdoor excavation test"><time datetime="PT1M46S">1:46</time></a>
   <div>
     <h3>Quarry-Bot</h3>
@@ -195,8 +203,8 @@ figcaption {margin-top:6px; font-size:16px}
   <li>Swing control from 50&deg; &mdash; <a href="https://www.youtube.com/watch?v=E2T56QSMOa8">model predictive control</a> and <a href="https://www.youtube.com/watch?v=RegucBjnUHo">linear quadratic regulation</a>.</li>
 </ul>
 </section>
-<section id="builds">
-<h2>Simulations</h2>
+<section id="simulations">
+<h2 id="builds">Simulations</h2>
 <p class="note"><a href="#eight-cable">Eight-cable CDPR</a> &middot; <a href="#chrono">Project Chrono</a> &middot; <a href="#rover-sim">Rover simulations</a> &middot; <button type="button" id="motion" hidden>Pause animations</button></p>
 <div id="eight-cable">
   <h3>Eight-cable CDPR in MuJoCo</h3>
@@ -218,8 +226,8 @@ figcaption {margin-top:6px; font-size:16px}
         <button type="button" id="home-view">Reset view</button>
       </div>
     </div>
-    <a id="replay-fallback" href="assembly.gif"><img width="800" height="600" src="assembly.jpg" alt="View the eight-cable robot moving through nine waypoints in MuJoCo"></a>
-    <figcaption><a href="assembly.mp4">Original MuJoCo video (24 s)</a> &middot; <a href="cdpr.mp4">Platform close-up</a> &middot; <a href="assembly.gif">Animated GIF</a></figcaption>
+    <a id="replay-fallback" href="cdpr-frame.gif"><img width="800" height="600" src="cdpr-frame.jpg" alt="View the eight-cable robot moving through nine waypoints in MuJoCo"></a>
+    <figcaption><a href="cdpr-frame.mp4">Original MuJoCo video (24 s)</a> &middot; <a href="cdpr.mp4">Platform close-up</a> &middot; <a href="cdpr-frame.gif">Animated GIF</a></figcaption>
   </figure>
   <details><summary>Simulation setup and checks</summary>
     <p id="keyboard-help">With the 3D view focused, use the arrow keys to rotate, + and − to zoom, Space to pause or play and Home to reset the camera.</p>
