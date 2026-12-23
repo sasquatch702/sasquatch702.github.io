@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations | Zahir Castrejon</title>
+
+<link rel="stylesheet" href="portfolio.css">
+
+</head>
+<body id="top" class="simulations">
+<header>
+  <div class="wrap masthead">
+    <div class="identity">
+      <div class="name"><a href="/">Zahir Castrejon, Ph.D.</a></div>
+      <p>Robotics &amp; Control Systems</p>
+    </div>
+    <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Papers</a>
+    <a href="simulations.html" aria-current="page">Simulations</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section id="simulations">
+<h1 id="builds">Simulations</h1>
+<div class="jump"><a href="#chrono">[Project Chrono]</a> <a href="#rover-sim">[MuJoCo]</a> <a href="#comparison">[Gravity comparison]</a> <button type="button" id="motion" hidden>Pause animations</button></div>
+<div id="chrono">
+  <h2>Cable-driven excavation in Project Chrono</h2>
+  <figure>
+    <a href="chrono-dig.gif"><img loading="lazy" width="768" height="432" src="chrono-dig.gif" data-still="chrono-dig.jpg" alt="Four rovers pull a bucket through a pile of simulated soil, with a close-up of the bucket in the upper left"></a>
+    <figcaption>Four rovers pull the bucket through soil. The inset shows how grains move around the cutting edge at 4× speed. <a href="chrono-dig.mp4">Watch at 1× (31 s)</a> &middot; <a href="https://www.youtube.com/watch?v=Emy4FX5UrS8&amp;t=19s">YouTube from 0:19</a></figcaption>
+  </figure>
+</div>
+<h2 id="rover-sim">Rover-supported cable robots in MuJoCo</h2>
+<figure class="sim-figure">
+    <a id="lift-link" href="lift-tilt.gif"><img loading="lazy" width="804" height="288" src="lift-tilt.gif" data-still="lift-tilt.jpg" alt="Full lift on the left and a close-up on the right of the purple rear rover leaning toward the platform"></a>
+    <figcaption><strong>Platform lift and rover tilt.</strong> As the lift ends, the rear rover’s purple mast leans toward the platform. The right panel shows the tilt up close. Playback slows from 4× to 0.2× for the final 1.8 seconds.<br>
+    <button type="button" id="tilt-switch" hidden>Replay just the tilt</button> &nbsp; <a href="https://www.youtube.com/watch?v=03oPYPFUPH8">Full simulation</a></figcaption>
+</figure>
+<figure class="sim-figure" id="comparison">
+    <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
+    <figcaption><strong>Earth and lunar gravity.</strong> We ran the same bucket trajectory with stability control off (top) and on (bottom). <a href="research.html#ral">RA-L videos</a></figcaption>
+  </figure>
+</section>
+</main>
+<footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
+<script>
+const control = document.getElementById('motion');
+const loops = document.querySelectorAll('[data-still]');
+function setMotion(play) {
+  for (const item of loops) {
+    item.src = play ? item.parentElement.href : item.dataset.still;
+  }
+  control.textContent = play ? 'Pause animations' : 'Play animations';
+  control.dataset.playing = String(play);
+}
+control.hidden = false;
+setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+control.addEventListener('click', () => setMotion(control.dataset.playing !== 'true'));
+const switchLift = document.getElementById('tilt-switch');
+const liftLink = document.getElementById('lift-link');
+switchLift.hidden = false;
+switchLift.addEventListener('click', () => {
+  const short = liftLink.getAttribute('href') !== 'tilt-only.gif';
+  liftLink.href = short ? 'tilt-only.gif' : 'lift-tilt.gif';
+  liftLink.querySelector('img').src = liftLink.href;
+  switchLift.textContent = short ? 'Replay the whole lift' : 'Replay just the tilt';
+  if (control.dataset.playing === 'false') control.click();
+});
+</script>
+</body>
+</html>

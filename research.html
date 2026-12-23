@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Zahir Castrejon</title>
+
+<link rel="stylesheet" href="portfolio.css">
+
+</head>
+<body id="top" class="research">
+<header>
+  <div class="wrap masthead">
+    <div class="identity">
+      <div class="name"><a href="/">Zahir Castrejon, Ph.D.</a></div>
+      <p>Robotics &amp; Control Systems</p>
+    </div>
+    <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Papers</a>
+    <a href="simulations.html">Simulations</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section id="experiments">
+<h1>Research</h1>
+<div class="jump"><a href="#rl">[Reinforcement learning]</a> <a href="#ral">[Rover stability]</a> <a href="#controls">[Control experiments]</a></div>
+<article id="rl">
+  <a class="photo" href="https://www.youtube.com/watch?v=jDSWMQd4s6A" aria-label="Watch the reinforcement learning tracking test, 2 minutes 15 seconds"><img src="https://i.ytimg.com/vi/jDSWMQd4s6A/hqdefault.jpg" alt="Square path tracking in simulation and on the cable robot"><time datetime="PT2M15S">2:15</time></a>
+  <div>
+    <h2>Reinforcement learning for cable robots</h2>
+    <p>We tested how closely the robot followed a square path using a reinforcement learning (RL) controller. We ran the same test in simulation, modeling each cable as ten segments.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=jDSWMQd4s6A">Simulation vs. hardware</a><a href="https://www.youtube.com/watch?v=MkNNQCSRtWg">10 lb to 5 lb payload test</a></div>
+  </div>
+</article>
+<article id="ral">
+  <a class="photo" href="https://www.youtube.com/watch?v=skiv2hkODlE" aria-label="Watch the excavation experiment, 48 seconds"><img src="https://i.ytimg.com/vi/skiv2hkODlE/hqdefault.jpg" alt="Rover-supported excavation with cable tension control"><time datetime="PT48S">0:48</time></a>
+  <div>
+    <h2>Rover stability during excavation</h2>
+    <p>Cable tension can tip a rover as the bucket rises. We used a control barrier function to adjust cable tension and keep each rover’s zero moment point inside its support polygon.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=XJynMMBOFAM">Earth vs. lunar gravity</a><a href="https://www.youtube.com/watch?v=skiv2hkODlE">Excavation test</a><a href="https://www.youtube.com/watch?v=3qLm4ZJ5Oro">Rover tipping during lift</a></div>
+  </div>
+</article>
+<h2 id="controls">Additional control experiments</h2>
+<ul>
+  <li>Square path tracking with nonlinear model predictive control (NMPC) &mdash; <a href="https://www.youtube.com/watch?v=W5_kgPq35nk">no cable model</a>, <a href="https://www.youtube.com/watch?v=qK8kvc9vAus">10 segments</a> or <a href="https://www.youtube.com/watch?v=0Y9vvSz2m3Y">15 segments</a>.</li>
+  <li>Stability with a 5.77 kg load &mdash; safety controller <a href="https://www.youtube.com/watch?v=6e8LSbmzUJk">on</a> or <a href="https://www.youtube.com/watch?v=PcqXBaOD0KU">off</a>.</li>
+  <li>Swing control from 50&deg; &mdash; <a href="https://www.youtube.com/watch?v=E2T56QSMOa8">model predictive control</a> and <a href="https://www.youtube.com/watch?v=RegucBjnUHo">linear quadratic regulation</a>.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
+
+</body>
+</html>

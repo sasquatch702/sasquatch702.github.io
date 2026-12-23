@@ -5,263 +5,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zahir Castrejon | Robotics</title>
 <meta name="description" content="Zahir Castrejon’s research on cable-driven robots, lunar excavation and rover control, with experimental videos, simulations and publications.">
-<style>
-* {box-sizing:border-box}
-body {
-  max-width:900px; margin:auto; padding:36px 32px 24px;
-  background:#fff; color:#242729; font:17px/1.52 Georgia,"Times New Roman",serif;
+<link rel="stylesheet" href="portfolio.css">
+<script>
+function followSection() {
+  const pages = {
+  "builds": "simulations",
+  "motion": "simulations",
+  "projects": "projects",
+  "quarry-bot": "projects",
+  "gamma-bot": "projects",
+  "k10-mini": "projects",
+  "lunar-rover": "projects",
+  "leg": "projects",
+  "experiments": "research",
+  "rl": "research",
+  "ral": "research",
+  "controls": "research",
+  "publications": "publications",
+  "conference": "publications",
+  "accepted": "publications",
+  "submitted": "publications",
+  "simulations": "simulations",
+  "chrono": "simulations",
+  "rover-sim": "simulations",
+  "lift-link": "simulations",
+  "tilt-switch": "simulations",
+  "comparison": "simulations"
+};
+  const id = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(pages, id)) {
+    location.replace(pages[id] + '.html' + location.hash);
+  }
 }
-h1,h2,h3,p,figure {margin:0}
-h1,h2,h3 {color:#17283c; line-height:1.18}
-h1 {font-size:clamp(29px,5vw,40px); letter-spacing:-.035em}
-h2 {font-size:26px; letter-spacing:-.02em; display:flex; align-items:center; gap:16px}
-h2::after {content:""; height:1px; flex:1; background:#9eacba}
-h3 {font-size:20px; letter-spacing:-.01em; text-wrap:balance}
-p,figcaption {text-wrap:pretty}
-a,button,summary {color:#12538a; text-decoration:underline; text-decoration-color:#a2bcd2; text-underline-offset:3px}
-a:hover,button:hover,summary:hover {color:#83340d; text-decoration-color:currentColor}
-:focus-visible {outline:2px solid #a74617; outline-offset:4px}
-header,nav,footer,.links,.note {display:flex; align-items:center; flex-wrap:wrap}
-header,footer {justify-content:space-between}
-header p {font-size:18px; color:#49596b; margin-top:3px}
-svg {width:102px}
-nav,footer,.links,.note,summary,figcaption {font:15px/1.55 Arial,Helvetica,sans-serif}
-nav {gap:4px 23px; margin-top:18px; border-block:1px solid #bac6d0; border-top:2px solid #213c54; padding:8px 0}
-nav a {text-decoration:none}
-nav a:hover {text-decoration:underline}
-nav a[href*="youtube.com"] {margin-left:auto}
-[id] {scroll-margin-top:20px}
-section {margin-top:36px}
-#about {margin-top:24px; font-size:18px; max-width:78ch}
-#about p+p {margin-top:12px}
-article {display:grid; grid-template-columns:26% minmax(0,1fr); align-items:start; gap:24px; padding:23px 0}
-article+article {border-top:1px solid #dfe4e9}
-article:last-child {padding-bottom:0}
-article p {margin:6px 0 8px}
-.links,.note {gap:5px 18px; font-size:14px}
-.photo {display:block; position:relative; margin-top:2px}
-.photo:hover {outline:2px solid #12538a; outline-offset:2px}
-img,video {display:block; width:100%; height:auto}
-.photo img {aspect-ratio:16/9; object-fit:cover; background:#f4f5f6}
-time {position:absolute; bottom:4px; right:4px; padding:1px 5px; font:12px/1.5 Arial,sans-serif; color:white; background:#000c}
-summary,button {font-size:14px; cursor:pointer}
-summary,video {margin-top:8px}
-ul {margin:0; padding:0; list-style:none}
-#experiments ul {border-top:1px solid #dfe4e9; padding-top:12px}
-#experiments li {margin:6px 0}
-button {padding:0; background:none; border:0; font-family:inherit}
-.note {margin:13px 0 24px}
-#motion {margin-left:auto}
-#simulations h3,#publications h3 {margin:24px 0 12px}
-figure+figure {margin-top:26px}
-figcaption {color:#414c58; margin-top:9px; font-size:14px}
-#tilt-switch {margin-top:6px}
-#publications li {margin-bottom:16px; line-height:1.38}
-#publications span {display:inline-block; margin-top:3px; font-size:15px; color:#465361}
-#publications em {color:#803914}
-footer {border-top:1px solid #9eacba; margin-top:32px; padding:14px 0; color:#49596b; font-size:14px}
-@media(max-width:760px){
-  body {padding:24px 20px}
-  nav {font-size:14px; gap:5px 15px}
-  article {gap:17px; grid-template-columns:28% minmax(0,1fr)}
-  #about {font-size:17px}
-}
-@media(max-width:625px){
-  body {padding:20px 16px}
-  header p {font-size:16px}
-  svg {width:21%}
-  nav {margin-top:12px; gap:2px 16px; padding:5px 0}
-  nav a {padding:4px 0}
-  nav a[href*="youtube.com"],#motion {margin:0}
-  section {margin-top:28px}
-  #about {margin-top:18px}
-  h2 {font-size:23px}
-  h3 {font-size:19px; overflow-wrap:anywhere}
-  article {grid-template-columns:34% minmax(0,1fr); gap:10px 14px; padding:20px 0}
-  article>div {display:contents}
-  article p,article .links,details {grid-column:1/-1; margin:0}
-  article h3 {align-self:center}
-  summary {margin:0}
-  .links,.note {gap:6px 16px}
-  time {font-size:11px}
-}
-</style>
+followSection();
+window.addEventListener('hashchange', followSection);
+</script>
 </head>
-<body id="top">
+<body id="top" class="index">
 <header>
-  <div><h1>Zahir Castrejon</h1><p>Robotics &amp; Control Systems</p></div>
-  <svg aria-hidden="true" viewBox="0 0 74 40" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <g id="wheel">
-        <path fill="#161937" d="M3 0h8v2h2v2h1v7h-2v2H2v-2H0V4h1V2h2z"/>
-        <path fill="#a7abc3" d="M5 3h4v1h2v5H9v1H5V9H3V4h2z"/>
-        <path fill="#3e425f" d="M5 5h4v3H5z"/>
-      </g>
-    </defs>
-    <path fill="#babed1" d="M0 36h74v1H0zM3 33h3v1H3zm59 6h5v1h-5zm-52 0h10v1H10zm56-6h2v1h-2z"/>
-    <path fill="#161937" d="M17 17V7h1v10h6v-3h12v3h7V5h4v12h9v4h6v6H11V16h6zM37 1h17v7H37z"/>
-    <path fill="#d6dbea" d="M39 2h14v4H39zM44 9h1v7h-1zM26 15h8v2h-8zM14 18h40v3H14z"/>
-    <path fill="#161937" d="M41 3h3v3h-3zm7 0h3v3h-3zM20 22h1v5h-1z"/>
-    <path fill="#e8a52c" d="M13 21h41v4H13zM56 22h4v3h-4zM16 6h3v2h-3z"/>
-    <path fill="#fff4a1" d="M14 21h39v1H14z"/>
-    <path fill="#424566" d="M33 22h1v3h-1zm3 0h1v3h-1zm3 0h1v3h-1z"/>
-    <use href="#wheel" x="9" y="23"/><use href="#wheel" x="29" y="23"/><use href="#wheel" x="49" y="23"/>
-  </svg>
+  <div class="wrap masthead">
+    <div class="identity">
+      <h1 class="name"><a href="/">Zahir Castrejon, Ph.D.</a></h1>
+      <p>Robotics &amp; Control Systems</p>
+    </div>
+    <nav aria-label="Main">
+    <a href="/" aria-current="page">Home</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Papers</a>
+    <a href="simulations.html">Simulations</a>
+    </nav>
+  </div>
 </header>
-<nav aria-label="Main">
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#experiments">Experiments</a>
-  <a href="#simulations">Simulations</a>
-  <a href="#publications">Publications</a>
-  <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a>
-  <a href="https://github.com/sasquatch702">GitHub</a>
-</nav>
-<main>
-<section id="about" aria-label="About me">
+<main class="wrap">
+<section class="gallery" aria-label="Robotics projects" aria-roledescription="carousel">
+  <a class="slide" href="projects.html#quarry-bot" aria-label="View Quarry-Bot project"><img src="quarry-field.jpg" alt="Quarry-Bot’s mobile base during a desert field test at sunset" fetchpriority="high"></a>
+  <a class="slide" href="projects.html#k10-mini" aria-label="View K10 Mini project" hidden><img src="k10-terrain.jpg" alt="K10 Mini pulling a cable across loose terrain"></a>
+  <a class="slide" href="projects.html#gamma-bot" aria-label="View Gamma-Bot project" hidden><img src="gamma-lab.jpg" alt="Gamma-Bot in the lab alongside the virtual inspection site"></a>
+  <a class="slide" href="projects.html#leg" aria-label="View LEG project" hidden><img src="leg.jpg" alt="A drone lowering the Lightweight Extending Gripper toward a caution sign"></a>
+  <div id="gallery-controls" hidden>
+    <button class="prev" aria-label="Previous slide"></button>
+    <button class="next" aria-label="Next slide"></button>
+    <div class="dots">
+    <button aria-label="Show Quarry-Bot" aria-pressed="true"></button>
+    <button aria-label="Show K10 Mini" aria-pressed="false"></button>
+    <button aria-label="Show Gamma-Bot" aria-pressed="false"></button>
+    <button aria-label="Show LEG" aria-pressed="false"></button>
+    </div>
+  </div>
+</section>
+<section class="news">
+  <h2>News Highlights</h2>
+  <p>[Nov. 2026] I defended my Ph.D. dissertation in Mechanical Engineering at UNLV.</p>
+  <p>[2026] Our paper on <a href="https://doi.org/10.1109/IROS61738.2026.11777610">radiological site inspection with Gamma-Bot</a> appeared in the proceedings of IEEE/RSJ IROS.</p>
+  <p>[2026] Our work on <a href="https://doi.org/10.1109/CCWC67433.2026.11393767">deep learning for Quarry-Bot</a> received a Best Paper award at IEEE CCWC.</p>
+</section>
+<div class="columns">
+<section id="about">
+<h2>About Me</h2>
 <p>My name is Zahir Castrejon. My research has focused on lunar excavation and cable deployment.</p>
-<p>At the University of Nevada, Las Vegas (UNLV), I worked with my advisor, Dr. Paul Oh, in the Drones and Autonomous Systems Lab. There I developed <a href="#quarry-bot">Quarry-Bot</a>, a cable-suspended excavating robot. My doctoral research focused on controlling the robot during excavation.</p>
-<p>We combined physics-based modeling with classical control methods to guide cable-driven parallel robots. We also demonstrated <a href="#rl">reinforcement learning for trajectory tracking</a> in simulation and on a physical cable robot.</p>
+<p>At the University of Nevada, Las Vegas (UNLV), I worked with my advisor, Dr. Paul Oh, in the Drones and Autonomous Systems Lab. There I developed <a href="projects.html#quarry-bot">Quarry-Bot</a>, a cable-suspended excavating robot. My doctoral research focused on controlling the robot during excavation.</p>
+<p>We combined physics-based modeling with classical control methods to guide cable-driven parallel robots. We also demonstrated <a href="research.html#rl">reinforcement learning for trajectory tracking</a> in simulation and on a physical cable robot.</p>
 <p>At NASA Ames Research Center, I designed a cable spool and developed controls for cable deployment on a micro rover.</p>
 <p>I earned both my B.S. and Ph.D. in Mechanical Engineering from UNLV. I completed my B.S. in 2023 and defended my doctoral dissertation in November 2026.</p>
 </section>
-<section id="projects">
-<h2>Projects</h2>
-<article id="quarry-bot">
-  <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds"><img src="https://i.ytimg.com/vi/3qI46oI5RwY/hqdefault.jpg" alt="Outdoor excavation test"><time datetime="PT1M46S">1:46</time></a>
-  <div>
-    <h3>Quarry-Bot</h3>
-    <p>I developed methods to control the bucket as it cuts through soil and to estimate the weight of the soil by measuring cable tension.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=3qI46oI5RwY">Outdoor excavation</a><a href="https://www.youtube.com/watch?v=oAGKIKAtF8M">Mobile base</a><a href="#chrono">Chrono simulation</a><a href="https://doi.org/10.1109/AERO66936.2026.11519918">IEEE Aerospace paper</a></div>
-  </div>
-</article>
-<article id="gamma-bot">
-  <a class="photo" href="https://www.youtube.com/watch?v=sL0j-KWvoO4" aria-label="Watch Gamma-Bot in virtual reality and in the lab, 1 minute 30 seconds"><img src="https://i.ytimg.com/vi/sL0j-KWvoO4/hqdefault.jpg" alt="Gamma-Bot in virtual reality and in the lab"><time datetime="PT1M30S">1:30</time></a>
-  <div>
-    <h3>Gamma-Bot</h3>
-    <p>We suspended a radiation detector from overhead cables to repeat surveys at a fixed height and speed. A virtual reality interface mirrored the detector’s motion.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">VR vs. hardware</a><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Cesium trial</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
-  </div>
-</article>
-<article>
-  <a class="photo" href="https://www.youtube.com/watch?v=d-BYktginwE" aria-label="Watch K10 Mini’s swim gait, 55 seconds"><img src="https://i.ytimg.com/vi/d-BYktginwE/hqdefault.jpg" alt="K10 Mini rover gait test"><time datetime="PT55S">0:55</time></a>
-  <div>
-    <h3>K10 Mini rover</h3>
-    <p>K10 Mini can steer each wheel independently. We compared conventional four-wheel driving with a swimming gait on loose terrain.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=d-BYktginwE">Swim gait</a><a href="https://www.youtube.com/watch?v=cG_c16PabzM">Four-wheel driving</a></div>
-  </div>
-</article>
-<article id="lunar-rover">
-  <a class="photo" href="https://www.youtube.com/watch?v=_v3Fo0vfsjE" aria-label="Watch the lunar rover obstacle test"><img src="https://i.ytimg.com/vi/_v3Fo0vfsjE/hqdefault.jpg" alt="Lunar rover prototype on loose soil"><time datetime="PT31S">0:31</time></a>
-  <div>
-    <h3>Lunar rover prototype</h3>
-    <p>We drove one wheel over a rock while the other wheels stayed on loose soil. The side view captures the tilt of the chassis as the wheel climbs.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=_v3Fo0vfsjE">Watch the obstacle test</a></div>
-  </div>
-</article>
-<article id="leg">
-  <a class="photo" href="leg-flight.mp4" aria-label="Open the outdoor LEG flight test"><img src="leg.jpg" alt="Drone with the gripper extended toward a yellow caution sign"><time datetime="PT31S">0:31</time></a>
-  <div>
-    <h3>Lightweight Extending Gripper (LEG)</h3>
-    <p>I built a gripper that reaches below a hovering drone. Two tape springs extend the gripper, and a pinch mechanism closes around the object.</p>
-    <div class="links"><a href="https://www.youtube.com/shorts/CIFRKKsIjG0">Pinch mechanism</a><a href="https://www.youtube.com/shorts/W67MzIc6R6o">LEGO prototype</a></div>
-    <details><summary>Play outdoor flight test</summary><video controls playsinline preload="metadata" src="leg-flight.mp4" aria-label="Outdoor flight test with the Lightweight Extending Gripper"></video></details>
-  </div>
-</article>
-</section>
-<section id="experiments">
-<h2>Control experiments</h2>
-<article id="rl">
-  <a class="photo" href="https://www.youtube.com/watch?v=jDSWMQd4s6A" aria-label="Watch the reinforcement learning tracking test, 2 minutes 15 seconds"><img src="https://i.ytimg.com/vi/jDSWMQd4s6A/hqdefault.jpg" alt="Square path tracking in simulation and on the cable robot"><time datetime="PT2M15S">2:15</time></a>
-  <div>
-    <h3>Reinforcement learning for cable robots</h3>
-    <p>We tested how closely the robot followed a square path using a reinforcement learning (RL) controller. We ran the same test in simulation, modeling each cable as ten segments.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=jDSWMQd4s6A">Simulation vs. hardware</a><a href="https://www.youtube.com/watch?v=MkNNQCSRtWg">10 lb to 5 lb payload test</a></div>
-  </div>
-</article>
-<article id="ral">
-  <a class="photo" href="https://www.youtube.com/watch?v=skiv2hkODlE" aria-label="Watch the excavation experiment, 48 seconds"><img src="https://i.ytimg.com/vi/skiv2hkODlE/hqdefault.jpg" alt="Rover-supported excavation with cable tension control"><time datetime="PT48S">0:48</time></a>
-  <div>
-    <h3>Rover stability during excavation</h3>
-    <p>Cable tension can tip a rover as the bucket rises. We used a control barrier function to adjust cable tension and keep each rover’s zero moment point inside its support polygon.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=XJynMMBOFAM">Earth vs. lunar gravity</a><a href="https://www.youtube.com/watch?v=skiv2hkODlE">Excavation test</a><a href="https://www.youtube.com/watch?v=3qLm4ZJ5Oro">Rover tipping during lift</a></div>
-  </div>
-</article>
+<aside>
+<h2>Quick Links</h2>
 <ul>
-  <li>Square path tracking with nonlinear model predictive control (NMPC) &mdash; <a href="https://www.youtube.com/watch?v=W5_kgPq35nk">no cable model</a>, <a href="https://www.youtube.com/watch?v=qK8kvc9vAus">10 segments</a> or <a href="https://www.youtube.com/watch?v=0Y9vvSz2m3Y">15 segments</a>.</li>
-  <li>Stability with a 5.77 kg load &mdash; safety controller <a href="https://www.youtube.com/watch?v=6e8LSbmzUJk">on</a> or <a href="https://www.youtube.com/watch?v=PcqXBaOD0KU">off</a>.</li>
-  <li>Swing control from 50&deg; &mdash; <a href="https://www.youtube.com/watch?v=E2T56QSMOa8">model predictive control</a> and <a href="https://www.youtube.com/watch?v=RegucBjnUHo">linear quadratic regulation</a>.</li>
+  <li><a href="projects.html#quarry-bot">Quarry-Bot</a></li>
+  <li><a href="research.html#rl">Reinforcement learning</a></li>
+  <li><a href="publications.html">Publications</a></li>
+  <li><a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a></li>
+  <li><a href="https://github.com/sasquatch702">GitHub</a></li>
 </ul>
-</section>
-<section id="simulations">
-<h2 id="builds">Simulations</h2>
-<div class="note"><a href="#chrono">Project Chrono</a><a href="#rover-sim">MuJoCo</a><button type="button" id="motion" hidden>Pause animations</button></div>
-<div id="chrono">
-  <h3>Cable-driven excavation in Project Chrono</h3>
-  <figure>
-    <a href="chrono-dig.gif"><img loading="lazy" width="768" height="432" src="chrono-dig.gif" data-still="chrono-dig.jpg" alt="Four rovers pull a bucket through a pile of simulated soil, with a close-up of the bucket in the upper left"></a>
-    <figcaption>Four rovers pull the bucket through soil. The inset shows how grains move around the cutting edge at 4× speed. <a href="chrono-dig.mp4">Watch at 1× (31 s)</a> &middot; <a href="https://www.youtube.com/watch?v=Emy4FX5UrS8&amp;t=19s">YouTube from 0:19</a></figcaption>
-  </figure>
+</aside>
 </div>
-<h3 id="rover-sim">Rover-supported cable robots in MuJoCo</h3>
-<figure class="sim-figure">
-    <a id="lift-link" href="lift-tilt.gif"><img loading="lazy" width="804" height="288" src="lift-tilt.gif" data-still="lift-tilt.jpg" alt="Full lift on the left and a close-up on the right of the purple rear rover leaning toward the platform"></a>
-    <figcaption><strong>Platform lift and rover tilt.</strong> As the lift ends, the rear rover’s purple mast leans toward the platform. The right panel shows the tilt up close. Playback slows from 4× to 0.2× for the final 1.8 seconds.<br>
-    <button type="button" id="tilt-switch" hidden>Replay just the tilt</button> &nbsp; <a href="https://www.youtube.com/watch?v=03oPYPFUPH8">Full simulation</a></figcaption>
-</figure>
-<figure class="sim-figure" id="comparison">
-    <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
-    <figcaption><strong>Earth and lunar gravity.</strong> We ran the same bucket trajectory with stability control off (top) and on (bottom). <a href="#ral">RA-L videos</a></figcaption>
-  </figure>
-</section>
-<section id="publications">
-<h2>Publications</h2>
-<h3>Conference papers</h3>
-<ul>
-  <li><a href="https://doi.org/10.1109/IROS61738.2026.11777610">Radiological Site Inspection with Gamma-Bot: An Autonomous Suspended Cable-Driven Parallel Robot</a><br><span>N. Kassai, Z. A. Castrejon, F. C. Palustre, H. Hameed and P. Y. Oh. IEEE/RSJ IROS 2026, pp. 2546–2553.</span></li>
-  <li><a href="https://doi.org/10.1109/AERO66936.2026.11519918">Quarry-Bot: Mobile Telescopic Dragline Robot for Lunar Excavation</a><br><span>Z. A. Castrejon, N. Kassai and P. Y. Oh. IEEE Aerospace Conference 2026, pp. 1–9.</span></li>
-  <li><a href="https://doi.org/10.1109/CCWC67433.2026.11393767">Deep Learning Perception for Quarry-Bot: A Lunar Dragline Excavator</a><br><span>Z. A. Castrejon, N. Kassai, F. Palustre, S. Kim and P. Y. Oh. IEEE CCWC 2026, pp. 959–965. <em>Best Paper</em>.</span></li>
-  <li><a href="https://doi.org/10.1109/ICRA55743.2025.11127900">Quarry-Bot: A Reconfigurable Cable-Suspended Robot for Lunar Site Engineering</a><br><span>Z. A. Castrejon and P. Y. Oh. IEEE ICRA 2025, pp. 13457–13463.</span></li>
-  <li><a href="https://doi.org/10.1109/RO-MAN60168.2024.10731240">Approach of Team Avatar-Hubo to the ANA Avatar XPRIZE Finals</a><br><span>B. Kim, N. Kassai, Z. Castrejon, N. Kosanovic, J. Chagas Vaz and P. Oh. IEEE RO-MAN 2024, pp. 37–42.</span></li>
-  <li><a href="https://doi.org/10.1109/UR61395.2024.10597511">Towards An Intuitive Virtual Reality Interface using Cable-Driven Parallel Robots for Space Exploration</a><br><span>N. Kassai, Z. A. Castrejon and P. Oh. Ubiquitous Robots (UR) 2024, pp. 574–579.</span></li>
-  <li><a href="https://doi.org/10.1109/CCWC57344.2023.10099136">Cable-Driven Parallel Robot for Warehouse Monitoring Tasks</a><br><span>A. Zargari, Z. A. Castrejon, D. Kim and P. Y. Oh. IEEE CCWC 2023, pp. 1085–1090. <em>Best Paper</em>.</span></li>
-</ul>
-<h3>Accepted conference papers</h3>
-<ul>
-  <li>A Mobile Reconfigurable Cable-Driven Parallel Robot for Multi-Zone Autonomous Lunar Excavation<br><span>Z. A. Castrejon, N. Kassai and P. Oh. ICSEng 2026, paper 32.</span></li>
-  <li>Design and Evaluation of Gamma-Bot: a Cable-Driven Parallel Robot for Autonomous Radiological Surveys<br><span>N. Kassai, Z. A. Castrejon, F. Palustre, H. Hameed and P. Oh. ASME IDETC-CIE 2026, paper 194280.</span></li>
-</ul>
-<h3>Submitted manuscripts</h3>
-<ul>
-  <li>Rover Cable Deployment for Lunar Infrastructure With ZMP-Constrained Model Predictive Control<br><span>Z. A. Castrejon, H. Naboulsi, B. Coltin and U. Wong. Submitted to IEEE ICRA 2027.</span></li>
-  <li>Toward Lunar Excavation: ZMP Barrier-Constrained Tension Control of Rover-Supported Cable-Driven Parallel Robots<br><span>Z. A. Castrejon and P. Y. Oh. Submitted to IEEE Robotics and Automation Letters. <a href="#ral">Experiment videos</a>.</span></li>
-</ul>
-</section>
 </main>
-<footer><span>Zahir Castrejon &middot; December 2026</span><a href="#top">Back to top</a></footer>
+<footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
 <script>
-const control = document.getElementById('motion');
-const loops = document.querySelectorAll('[data-still]');
-function setMotion(play) {
-  for (const item of loops) {
-    item.src = play ? item.parentElement.href : item.dataset.still;
-  }
-  control.textContent = play ? 'Pause animations' : 'Play animations';
-  control.dataset.playing = String(play);
+const gallery = document.querySelector('.gallery');
+const slides = gallery.querySelectorAll('.slide');
+const dots = gallery.querySelectorAll('.dots button');
+let current = 0;
+function show(index) {
+  const refocus = slides[current] === document.activeElement;
+  slides[current].hidden = true;
+  dots[current].setAttribute('aria-pressed', 'false');
+  current = (index + slides.length) % slides.length;
+  slides[current].hidden = false;
+  dots[current].setAttribute('aria-pressed', 'true');
+  if (refocus) slides[current].focus({preventScroll:true});
 }
-control.hidden = false;
-setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-control.addEventListener('click', () => setMotion(control.dataset.playing !== 'true'));
-const switchLift = document.getElementById('tilt-switch');
-const liftLink = document.getElementById('lift-link');
-switchLift.hidden = false;
-switchLift.addEventListener('click', () => {
-  const short = liftLink.getAttribute('href') !== 'tilt-only.gif';
-  liftLink.href = short ? 'tilt-only.gif' : 'lift-tilt.gif';
-  liftLink.querySelector('img').src = liftLink.href;
-  switchLift.textContent = short ? 'Replay the whole lift' : 'Replay just the tilt';
-  if (control.dataset.playing === 'false') control.click();
+gallery.querySelector('.prev').onclick = () => show(current - 1);
+gallery.querySelector('.next').onclick = () => show(current + 1);
+dots.forEach((dot, i) => dot.onclick = () => show(i));
+gallery.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') show(current - 1);
+  if (event.key === 'ArrowRight') show(current + 1);
 });
+let start;
+gallery.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+gallery.addEventListener('touchend', e => {
+  if (!start) return;
+  const dx = e.changedTouches[0].clientX - start.clientX;
+  const dy = e.changedTouches[0].clientY - start.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) show(current + (dx < 0 ? 1 : -1));
+  start = null;
+}, {passive:true});
+gallery.querySelector('#gallery-controls').hidden = false;
 </script>
 </body>
 </html>
