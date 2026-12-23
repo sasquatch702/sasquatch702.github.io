@@ -49,7 +49,7 @@ body:not(.index) main {padding-top:50px}
 .jump a {text-decoration:none}
 .jump a:hover {text-decoration:underline}
 body:not(.index) main h2 {color:#416f80;font-size:27px;margin-bottom:12px}
-body.projects main article h2 {color:#000}
+body.projects main article h2,body.research main h2 {color:#000}
 article {display:grid;grid-template-columns:27% minmax(0,1fr);gap:32px;margin-bottom:44px}
 article p {line-height:1.55;margin:0 0 12px}
 .photo {display:block;position:relative;align-self:start;aspect-ratio:16/9;background:#eee}
