@@ -53,7 +53,6 @@ section {scroll-margin-top:10px}
 #motion {border:none; padding:0; background:none}
 details {margin-top:5px; font-size:16px}
 video {width:100%; max-width:544px; display:block; margin:7px 0}
-.gallery {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:0 0 26px}
 figure {margin:0}
 figure > a {display:block; border:1px solid #aaa}
 figure img {aspect-ratio:16/10; object-fit:contain; background:#fff; height:auto}
@@ -63,7 +62,6 @@ figcaption {margin-top:6px; font-size:16px}
 #publications li {margin-bottom:10px}
 #publications span {font-size:16px; color:#34343a}
 @media(max-width:600px){
-  .gallery {grid-template-columns:1fr}
   details {grid-column:1/-1}
   nav {column-gap:14px}
   article {grid-template-columns:32% minmax(0,1fr)}
@@ -75,8 +73,27 @@ figcaption {margin-top:6px; font-size:16px}
 #eight-cable img {aspect-ratio:4/3}
 #eight-cable details {margin-top:7px}
 #builds h3 {margin-bottom:8px}
-#builds .gallery img {aspect-ratio:16/9}
-#builds .gallery:last-child img {aspect-ratio:16/10}
+[hidden] {display:none !important}
+#robot-view {display:block;width:100%;aspect-ratio:4/3;height:auto;touch-action:none;user-select:none;cursor:grab;background:linear-gradient(#263242,#141e2a)}
+#robot-view.dragging {cursor:grabbing}
+#robot-view:focus-visible {outline:2px solid #f2b449;outline-offset:-3px}
+#interactive {border:1px solid #707789}
+#interactive .strip {display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#eeeef5;font-size:16px;padding:6px}
+#interactive button, #tilt-switch {font:inherit;cursor:pointer;background:#fafaff;border:1px solid #838499;box-shadow:1px 1px 0 #bdbdcc;color:#151546;padding:3px 8px;min-height:32px}
+#interactive button:hover, #tilt-switch:hover {background:#e0e6fa}
+#interactive .zoom {min-width:36px;font:20px/1 Arial,sans-serif}
+#interactive button:active,#tilt-switch:active {box-shadow:none;background:#d5ddf3}
+#run-toggle {width:62px}
+#playhead {flex:1;width:60px;min-width:48px;margin:0;accent-color:#22285a;cursor:pointer}
+#elapsed {font:14px/1.2 monospace;white-space:nowrap;min-width:13ch;text-align:right}
+#interactive .camera {padding-top:0}
+#camera-help {font-size:16px;margin:0 0 7px}
+#builds .sim-figure {margin:0 0 22px}
+#builds .sim-figure img {aspect-ratio:804/288}
+#builds #comparison img {aspect-ratio:16/9}
+#tilt-switch {margin-top:5px}
+#view-status {font-size:16px}
+@media(max-width:510px){#interactive button {min-height:36px}#interactive .strip {font-size:15px;gap:5px}#elapsed {font-size:12px} #interactive button:not(.zoom){padding:3px 5px}}
 </style>
 </head>
 <body id="top">
@@ -103,7 +120,7 @@ figcaption {margin-top:6px; font-size:16px}
 <nav aria-label="Main">
   <a href="#projects">Projects</a><span aria-hidden="true">|</span>
   <a href="#experiments">Experiments</a><span aria-hidden="true">|</span>
-  <a href="#builds">Simulations &amp; builds</a><span aria-hidden="true">|</span>
+  <a href="#builds">Simulations</a><span aria-hidden="true">|</span>
   <a href="#publications">Publications</a><span aria-hidden="true">|</span>
   <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a><span aria-hidden="true">|</span>
   <a href="https://github.com/sasquatch702">GitHub</a>
@@ -179,17 +196,34 @@ figcaption {margin-top:6px; font-size:16px}
 </ul>
 </section>
 <section id="builds">
-<h2>Simulations and mechanical assembly</h2>
-<p class="note"><a href="#eight-cable">Eight-cable CDPR</a> &middot; <a href="#chrono">Project Chrono</a> &middot; <a href="#rover-sim">Rover simulations</a> &middot; <a href="#assembly">Assembly</a> &middot; <button type="button" id="motion" hidden>Pause animations</button></p>
+<h2>Simulations</h2>
+<p class="note"><a href="#eight-cable">Eight-cable CDPR</a> &middot; <a href="#chrono">Project Chrono</a> &middot; <a href="#rover-sim">Rover simulations</a> &middot; <button type="button" id="motion" hidden>Pause animations</button></p>
 <div id="eight-cable">
   <h3>Eight-cable CDPR in MuJoCo</h3>
   <p>Four upper cables (teal) and four lower cables (orange) control the platform’s position and orientation. The platform moves through nine waypoints, turns in place near the bottom of the frame and climbs back up.</p>
+  <div id="view-status" hidden></div>
   <figure>
-    <a href="assembly.gif"><img loading="lazy" width="800" height="600" src="assembly.gif" data-still="assembly.jpg" alt="Original MuJoCo assembly camera showing the full XL330 frame and eight cables moving the platform"></a>
-    <figcaption>Original MuJoCo assembly view at 2× speed. <a href="assembly.mp4">Watch at 1× (24 s)</a> &middot; <a href="cdpr.mp4">Compare with the platform close-up</a></figcaption>
+    <div id="interactive" hidden>
+      <div class="strip"><span id="camera-help" style="margin:0">Drag to rotate. Scroll or pinch to zoom.</span></div>
+      <canvas id="robot-view" width="800" height="600" tabindex="0" aria-label="Interactive eight-cable MuJoCo replay" aria-describedby="camera-help keyboard-help"></canvas>
+      <div class="strip">
+        <button type="button" id="run-toggle">Pause</button>
+        <input type="range" min="0" max="23.72" step="0.01" value="0" id="playhead" aria-label="Replay time in seconds">
+        <output id="elapsed" aria-live="off">0.0 / 23.7 s</output>
+      </div>
+      <div class="strip camera">
+        <button class="zoom" type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button class="zoom" type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="track" aria-pressed="false">Follow platform</button>
+        <button type="button" id="home-view">Reset view</button>
+      </div>
+    </div>
+    <a id="replay-fallback" href="assembly.gif"><img width="800" height="600" src="assembly.jpg" alt="View the eight-cable robot moving through nine waypoints in MuJoCo"></a>
+    <figcaption><a href="assembly.mp4">Original MuJoCo video (24 s)</a> &middot; <a href="cdpr.mp4">Platform close-up</a> &middot; <a href="assembly.gif">Animated GIF</a></figcaption>
   </figure>
   <details><summary>Simulation setup and checks</summary>
-    <p>The 0.20 kg platform has six degrees of freedom. A nonlinear model predictive controller calculated eight cable tensions at 50 Hz. For this replay, MuJoCo 3.3.7 applies those recorded forces to the original <code>eight_cable.xml</code> model and integrates the motion in 1 ms steps.</p>
+    <p id="keyboard-help">With the 3D view focused, use the arrow keys to rotate, + and − to zoom, Space to pause or play and Home to reset the camera.</p>
+    <p>The 0.20 kg platform has six degrees of freedom. A nonlinear model predictive controller calculated eight cable tensions at 50 Hz. MuJoCo 3.3.7 applied those forces to <code>eight_cable.xml</code> in 1 ms steps. The interactive viewer uses the original scene geometry and replays the recorded platform poses at 50 Hz.</p>
     <p>Across 23.72 seconds of simulation, the platform traveled 1.23 m. Cable tensions ranged from 0.35 to 3.67 N within the specified 0.25 to 4 N limits. The model assumes fixed cable exits and ideal tension control. It omits cable stretch, sag, winch dynamics and collisions.</p>
   </details>
 </div>
@@ -201,27 +235,15 @@ figcaption {margin-top:6px; font-size:16px}
   </figure>
 </div>
 <h3 id="rover-sim">Rover-supported cable robots in MuJoCo</h3>
-<div class="gallery">
-  <figure>
-    <a href="rover-lift.gif"><img loading="lazy" width="560" height="316" src="rover-lift.gif" data-still="rover-lift.jpg" alt="Four rover-mounted masts raising a suspended platform in MuJoCo"></a>
-    <figcaption><strong>Platform lift.</strong> As the suspended platform rises, the cables pull on the rover masts. This MuJoCo replay runs at 3× speed. <a href="https://www.youtube.com/watch?v=03oPYPFUPH8">Full simulation</a></figcaption>
-  </figure>
-  <figure>
+<figure class="sim-figure">
+    <a id="lift-link" href="lift-tilt.gif"><img loading="lazy" width="804" height="288" src="lift-tilt.gif" data-still="lift-tilt.jpg" alt="Full lift on the left and a close-up on the right of the purple rear rover leaning toward the platform"></a>
+    <figcaption><strong>Platform lift and rover tilt.</strong> Watch the purple mast at the back. The close-up on the right shows it leaning toward the platform as the lift ends. The lift plays at 4× speed. The last 1.8 seconds play at one-fifth speed, then the view holds on the tilt.<br>
+    <button type="button" id="tilt-switch" hidden>Replay just the tilt</button> &nbsp; <a href="https://www.youtube.com/watch?v=03oPYPFUPH8">Full simulation</a></figcaption>
+</figure>
+<figure class="sim-figure" id="comparison">
     <a href="gravity.gif"><img loading="lazy" width="800" height="450" src="gravity.gif" data-still="gravity.jpg" alt="Four MuJoCo runs comparing rover stability on Earth and the Moon"></a>
     <figcaption><strong>Earth and lunar gravity.</strong> This accelerated replay from our RA-L study compares the same bucket path with stability control off (top) and on (bottom). <a href="#ral">RA-L videos</a></figcaption>
   </figure>
-</div>
-<h3 id="assembly">Mechanical assembly</h3>
-<div class="gallery">
-  <figure>
-    <a href="pulley.gif"><img loading="lazy" width="784" height="516" src="pulley.gif" data-still="pulley.jpg" alt="Animated assembly of the pulley bracket, shackle and pulley on a 25 mm rail"></a>
-    <figcaption><strong>Pulley assembly.</strong> Follow the bracket, shackle and pulley as they fit together on a 25 mm rail.</figcaption>
-  </figure>
-  <figure>
-    <a href="mounts.png"><img loading="lazy" width="1050" height="560" src="mounts.png" alt="Exploded views of the winch, grooved drum, clamps and guide pulley"></a>
-    <figcaption><strong>Winch and pulley mounts.</strong> These exploded views show how the XL330 winch and pulley attach to the frame.</figcaption>
-  </figure>
-</div>
 </section>
 <section id="publications">
 <h2>Publications</h2>
@@ -265,6 +287,17 @@ function setMotion(play) {
 control.hidden = false;
 setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 control.addEventListener('click', () => setMotion(control.dataset.playing !== 'true'));
+const switchLift = document.getElementById('tilt-switch');
+const liftLink = document.getElementById('lift-link');
+switchLift.hidden = false;
+switchLift.addEventListener('click', () => {
+  const short = liftLink.getAttribute('href') !== 'tilt-only.gif';
+  liftLink.href = short ? 'tilt-only.gif' : 'lift-tilt.gif';
+  liftLink.querySelector('img').src = liftLink.href;
+  switchLift.textContent = short ? 'Replay the whole lift' : 'Replay just the tilt';
+  if (control.dataset.playing === 'false') control.click();
+});
 </script>
+<script src="cdpr-view.js" defer></script>
 </body>
 </html>
