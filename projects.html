@@ -18,6 +18,8 @@
 .trial button::before {content:"";width:5px;height:13px;border-inline:4px solid currentColor}
 .trial button[data-still]::before {width:0;height:0;margin-left:3px;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
 @media(max-width:720px){.trial {margin-bottom:16px}}
+#k10-mini .trial button {top:auto;bottom:6px}
+#k10-mini .trial .speed {top:auto;bottom:7px}
 </style>
 </head>
 <body id="top" class="projects">
@@ -45,7 +47,13 @@
 <h1>Projects</h1>
 <div class="jump"><a href="#quarry-bot">[Quarry-Bot]</a> <a href="#gamma-bot">[Gamma-Bot]</a> <a href="#k10-mini">[K10 Mini]</a> <a href="#lunar-rover">[Lunar rover]</a> <a href="#leg">[LEG]</a></div>
 <article id="quarry-bot">
-  <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds"><img src="https://i.ytimg.com/vi/3qI46oI5RwY/hqdefault.jpg" alt="Outdoor excavation test"><time datetime="PT1M46S">1:46</time></a>
+  <div class="trial" data-title="Quarry-Bot">
+    <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds">
+      <img id="quarry-bot-preview" width="352" height="198" src="quarry-dig.jpg" data-loop="quarry-dig.gif" alt="Quarry-Bot pulls its bucket through soil and lifts it during an outdoor excavation test.">
+      <span class="speed" hidden>5× preview</span>
+    </a>
+    <button type="button" hidden aria-controls="quarry-bot-preview" aria-label="Play preview"></button>
+  </div>
   <div>
     <h2>Quarry-Bot</h2>
     <p>I developed methods to control the bucket as it cuts through soil and to estimate the weight of the soil by measuring cable tension.</p>
@@ -53,9 +61,9 @@
   </div>
 </article>
 <article id="gamma-bot">
-  <div class="trial">
+  <div class="trial" data-title="Gamma-Bot">
     <a class="photo" href="https://www.youtube.com/watch?v=RT4gae4gsbo" aria-label="Watch the full Gamma-Bot cesium trial on YouTube, 1 minute 23 seconds">
-      <img id="cesium-preview" width="480" height="270" src="gamma-cesium.jpg" alt="Gamma-Bot’s suspended detector passes over a radioactive cesium source marked in yellow on the floor.">
+      <img id="cesium-preview" data-loop="gamma-cesium.gif" width="480" height="270" src="gamma-cesium.jpg" alt="Gamma-Bot’s suspended detector passes over a radioactive cesium source marked in yellow on the floor.">
       <span class="speed" hidden>3× preview</span>
     </a>
     <button type="button" hidden id="cesium-motion" aria-controls="cesium-preview" aria-label="Play preview"></button>
@@ -73,7 +81,13 @@
   </div>
 </article>
 <article id="k10-mini">
-  <a class="photo" href="https://www.youtube.com/watch?v=d-BYktginwE" aria-label="Watch K10 Mini’s swim gait, 55 seconds"><img src="https://i.ytimg.com/vi/d-BYktginwE/hqdefault.jpg" alt="K10 Mini rover gait test"><time datetime="PT55S">0:55</time></a>
+  <div class="trial" data-title="K10 Mini">
+    <a class="photo" href="https://www.youtube.com/watch?v=d-BYktginwE" aria-label="Watch K10 Mini’s swim gait, 55 seconds">
+      <img id="k10-mini-preview" width="352" height="198" src="k10-swim.jpg" data-loop="k10-swim.gif" alt="K10 Mini turns its wheels in a swimming gait on loose terrain.">
+      <span class="speed" hidden>1× preview</span>
+    </a>
+    <button type="button" hidden aria-controls="k10-mini-preview" aria-label="Play preview"></button>
+  </div>
   <div>
     <h2>K10 Mini rover</h2>
     <p>K10 Mini can steer each wheel independently. We compared conventional four-wheel driving with a swimming gait on loose terrain.</p>
@@ -81,7 +95,13 @@
   </div>
 </article>
 <article id="lunar-rover">
-  <a class="photo" href="https://www.youtube.com/watch?v=_v3Fo0vfsjE" aria-label="Watch the lunar rover obstacle test"><img src="https://i.ytimg.com/vi/_v3Fo0vfsjE/hqdefault.jpg" alt="Lunar rover prototype on loose soil"><time datetime="PT31S">0:31</time></a>
+  <div class="trial" data-title="lunar rover">
+    <a class="photo" href="https://www.youtube.com/watch?v=_v3Fo0vfsjE" aria-label="Watch the lunar rover obstacle test">
+      <img id="lunar-rover-preview" width="352" height="198" src="lunar-rock.jpg" data-loop="lunar-rock.gif" alt="A wheel climbs over a rock, tilting the lunar rover chassis.">
+      <span class="speed" hidden>1× preview</span>
+    </a>
+    <button type="button" hidden aria-controls="lunar-rover-preview" aria-label="Play preview"></button>
+  </div>
   <div>
     <h2>Lunar rover prototype</h2>
     <p>We drove one wheel over a rock while the other wheels stayed on loose soil. The side view captures the tilt of the chassis as the wheel climbs.</p>
@@ -89,7 +109,13 @@
   </div>
 </article>
 <article id="leg">
-  <a class="photo" href="leg-flight.mp4" aria-label="Open the outdoor LEG flight test"><img src="leg.jpg" alt="Drone with the gripper extended toward a yellow caution sign"><time datetime="PT31S">0:31</time></a>
+  <div class="trial" data-title="LEG">
+    <a class="photo" href="leg-flight.mp4" aria-label="Open the outdoor LEG flight test">
+      <img id="leg-preview" width="352" height="198" src="leg-flight.jpg" data-loop="leg-flight.gif" alt="A drone lifts off and extends its gripper toward a yellow caution sign.">
+      <span class="speed" hidden>2× preview</span>
+    </a>
+    <button type="button" hidden aria-controls="leg-preview" aria-label="Play preview"></button>
+  </div>
   <div>
     <h2>Lightweight Extending Gripper (LEG)</h2>
     <p>I built a gripper that reaches below a hovering drone. Two tape springs extend the gripper, and a pinch mechanism closes around the object.</p>
@@ -102,21 +128,49 @@
 <footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
 
 <script>
-const preview = document.getElementById('cesium-preview');
-const motion = document.getElementById('cesium-motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function setPreview(play) {
-  preview.src = play ? 'gamma-cesium.gif' : 'gamma-cesium.jpg';
-  motion.toggleAttribute('data-still', !play);
-  document.querySelector(".trial .speed").hidden = !play;
-  const label = play ? 'Pause preview' : 'Play preview';
-  motion.setAttribute('aria-label', label);
-  motion.title = label;
+for (const trial of document.querySelectorAll('.trial')) {
+  const image = trial.querySelector('img');
+  const button = trial.querySelector('button');
+  const speed = trial.querySelector('.speed');
+  const still = image.getAttribute('src');
+  let enabled = !reduced.matches;
+  let nearby = !('IntersectionObserver' in window);
+
+  function render() {
+    const playing = enabled && nearby;
+    const src = playing ? image.dataset.loop : still;
+    if (image.getAttribute('src') !== src) image.src = src;
+    speed.hidden = !playing;
+    button.toggleAttribute('data-still', !enabled);
+    button.title = (enabled ? 'Pause ' : 'Play ') + trial.dataset.title + ' preview';
+    button.setAttribute('aria-label', button.title);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      render();
+    }, {rootMargin: '100px 0px'});
+    observer.observe(trial);
+  }
+  button.addEventListener('click', () => {
+    enabled = !enabled;
+    render();
+  });
+  reduced.addEventListener('change', () => {
+    enabled = !reduced.matches;
+    render();
+  });
+  image.addEventListener('error', () => {
+    if (image.getAttribute('src') !== still) {
+      enabled = false;
+      render();
+    }
+  });
+  render();
+  button.hidden = false;
 }
-motion.addEventListener('click', () => setPreview(motion.hasAttribute('data-still')));
-reduced.addEventListener('change', () => setPreview(!reduced.matches));
-setPreview(!reduced.matches);
-motion.hidden = false;
 </script>
 </body>
 </html>
