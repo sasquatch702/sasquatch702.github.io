@@ -19,7 +19,7 @@
 .trial button[data-still]::before {width:0;height:0;margin-left:3px;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
 @media(max-width:720px){.trial {margin-bottom:16px}}
 #k10-mini .trial button {top:auto;bottom:6px}
-#k10-mini .trial .speed {top:auto;bottom:7px}
+#tesla-cdpr .trial .speed, #k10-mini .trial .speed {top:auto;bottom:7px}
 </style>
 </head>
 <body id="top" class="projects">
@@ -45,7 +45,7 @@
 <main class="wrap">
 <section id="projects">
 <h1>Projects</h1>
-<div class="jump"><a href="#quarry-bot">[Quarry-Bot]</a> <a href="#gamma-bot">[Gamma-Bot]</a> <a href="#k10-mini">[K10 Mini]</a> <a href="#lunar-rover">[Lunar rover]</a> <a href="#leg">[LEG]</a></div>
+<div class="jump"><a href="#quarry-bot">[Quarry-Bot]</a> <a href="#gamma-bot">[Gamma-Bot]</a> <a href="#tesla-cdpr">[Tesla CDPR]</a> <a href="#k10-mini">[K10 Mini]</a> <a href="#lunar-rover">[Lunar rover]</a> <a href="#leg">[LEG]</a></div>
 <article id="quarry-bot">
   <div class="trial" data-title="Quarry-Bot">
     <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds">
@@ -78,6 +78,21 @@
     </svg></h2>
     <p>Gamma-Bot carried a radiation detector over a radioactive cesium source, marked in yellow. We repeated the survey at a fixed height and speed while a virtual reality interface mirrored the detector’s motion.</p>
     <div class="links"><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Watch cesium trial (1:23)</a><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">VR vs. hardware</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
+  </div>
+</article>
+<article id="tesla-cdpr">
+  <div class="trial" data-title="Tesla CDPR">
+    <a class="photo" href="https://doi.org/10.1109/CCWC57344.2023.10099136" aria-label="Read the paper on warehouse monitoring with a cable-driven parallel robot">
+      <img id="tesla-preview" width="480" height="270" src="tesla-cdpr.jpg" data-loop="tesla-cdpr.gif" alt="The suspended robot on the left moves along a warehouse shelf. Its camera view on the right shows QR codes outlined in red as it reads them.">
+      <span class="speed" hidden>Test sequence</span>
+    </a>
+    <button type="button" hidden aria-controls="tesla-preview" aria-label="Play preview"></button>
+  </div>
+  <div>
+    <h2>Tesla CDPR</h2>
+    <p>We built a cable-driven parallel robot to scan inventory on warehouse shelves. I integrated the suspended camera and joystick controls so an operator could guide the camera along an aisle and scan QR codes on packages.</p>
+    <p>Tesla’s Robotics in Construction grant helped fund this work.</p>
+    <div class="links"><a href="https://doi.org/10.1109/CCWC57344.2023.10099136">IEEE CCWC 2023 Best Paper</a></div>
   </div>
 </article>
 <article id="k10-mini">
