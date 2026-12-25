@@ -10,6 +10,14 @@
 .identity .contact {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font:normal 15px/1.5 Arial,Helvetica,sans-serif}
 .identity .email {border:1px solid #bcc6d6;border-radius:4px;padding:3px 9px;text-decoration:none;overflow-wrap:anywhere}
 .identity .email:hover,.identity .email:focus-visible {border-color:currentColor;text-decoration:underline}
+.trial {position:relative;align-self:start}
+.trial .photo {margin:0}
+.trial .speed {position:absolute;top:7px;left:7px;background:#101010cc;color:white;padding:1px 6px;font-size:13px;border-radius:2px}
+.trial button {position:absolute;right:6px;top:6px;width:32px;height:32px;background:#101010cc;color:white;border-radius:50%;display:grid;place-items:center}
+.trial button:hover {background:#000}
+.trial button::before {content:"";width:5px;height:13px;border-inline:4px solid currentColor}
+.trial button[data-still]::before {width:0;height:0;margin-left:3px;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+@media(max-width:720px){.trial {margin-bottom:16px}}
 </style>
 </head>
 <body id="top" class="projects">
@@ -45,7 +53,13 @@
   </div>
 </article>
 <article id="gamma-bot">
-  <a class="photo" href="https://www.youtube.com/watch?v=sL0j-KWvoO4" aria-label="Watch Gamma-Bot in virtual reality and in the lab, 1 minute 30 seconds"><img src="https://i.ytimg.com/vi/sL0j-KWvoO4/hqdefault.jpg" alt="Gamma-Bot in virtual reality and in the lab"><time datetime="PT1M30S">1:30</time></a>
+  <div class="trial">
+    <a class="photo" href="https://www.youtube.com/watch?v=RT4gae4gsbo" aria-label="Watch the full Gamma-Bot cesium trial on YouTube, 1 minute 23 seconds">
+      <img id="cesium-preview" width="480" height="270" src="gamma-cesium.jpg" alt="Gamma-Bot’s suspended detector passes over a radioactive cesium source marked in yellow on the floor.">
+      <span class="speed" hidden>3× preview</span>
+    </a>
+    <button type="button" hidden id="cesium-motion" aria-controls="cesium-preview" aria-label="Play preview"></button>
+  </div>
   <div>
     <h2>Gamma-Bot&nbsp;<svg role="img" aria-label="Radiation hazard" width="1em" height="1em" viewBox="0 0 48 48" style="vertical-align:-.12em" fill="#000">
       <circle cx="24" cy="24" r="23" fill="#ffdc20" stroke="#000" stroke-width="1.8"/>
@@ -54,8 +68,8 @@
                M18 24H5A19 19 0 0 1 14.5 7.546L21 18.804A6 6 0 0 0 18 24Z
                M21 29.196L14.5 40.454A19 19 0 0 0 33.5 40.454L27 29.196A6 6 0 0 1 21 29.196Z"/>
     </svg></h2>
-    <p>We suspended a radiation detector from overhead cables to repeat surveys at a fixed height and speed. A virtual reality interface mirrored the detector’s motion.</p>
-    <div class="links"><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">VR vs. hardware</a><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Cesium trial</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
+    <p>Gamma-Bot carried a radiation detector over a radioactive cesium source, marked in yellow. We repeated the survey at a fixed height and speed while a virtual reality interface mirrored the detector’s motion.</p>
+    <div class="links"><a href="https://www.youtube.com/watch?v=RT4gae4gsbo">Watch cesium trial (1:23)</a><a href="https://www.youtube.com/watch?v=sL0j-KWvoO4">Inspection in VR</a><a href="https://www.youtube.com/watch?v=ufcEntpyTrA">VR vs. hardware</a><a href="https://doi.org/10.1109/IROS61738.2026.11777610">IROS paper</a></div>
   </div>
 </article>
 <article id="k10-mini">
@@ -87,5 +101,22 @@
 </main>
 <footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
 
+<script>
+const preview = document.getElementById('cesium-preview');
+const motion = document.getElementById('cesium-motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function setPreview(play) {
+  preview.src = play ? 'gamma-cesium.gif' : 'gamma-cesium.jpg';
+  motion.toggleAttribute('data-still', !play);
+  document.querySelector(".trial .speed").hidden = !play;
+  const label = play ? 'Pause preview' : 'Play preview';
+  motion.setAttribute('aria-label', label);
+  motion.title = label;
+}
+motion.addEventListener('click', () => setPreview(motion.hasAttribute('data-still')));
+reduced.addEventListener('change', () => setPreview(!reduced.matches));
+setPreview(!reduced.matches);
+motion.hidden = false;
+</script>
 </body>
 </html>
