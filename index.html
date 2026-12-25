@@ -40,6 +40,18 @@ function followSection() {
 followSection();
 window.addEventListener('hashchange', followSection);
 </script>
+<style>
+#awards {margin-top:58px;padding-top:34px;border-top:1px solid #ccc}
+#awards h2 {font-size:clamp(30px,4vw,40px);margin-bottom:28px}
+#awards h3 {margin:0 0 12px;color:#000;font-size:21px;line-height:1.35}
+#awards ul {padding-left:1.2em}
+#awards li {margin:8px 0}
+#awards .funding {display:grid;grid-template-columns:1.2fr 1fr;gap:24px 5%;margin-top:28px}
+@media(max-width:800px) {
+  #awards {margin-top:38px;padding-top:26px}
+  #awards .funding {grid-template-columns:1fr}
+}
+</style>
 </head>
 <body id="top" class="index">
 <header>
@@ -96,11 +108,36 @@ window.addEventListener('hashchange', followSection);
   <li><a href="projects.html#quarry-bot">Quarry-Bot</a></li>
   <li><a href="research.html#rl">Reinforcement learning</a></li>
   <li><a href="publications.html">Publications</a></li>
+  <li><a href="#awards">Awards and Honors</a></li>
   <li><a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a></li>
   <li><a href="https://github.com/sasquatch702">GitHub</a></li>
 </ul>
 </aside>
 </div>
+<section id="awards" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards and Honors</h2>
+  <h3>Best Paper Awards</h3>
+  <ul>
+    <li>IEEE CCWC 2026 &mdash; <a href="https://doi.org/10.1109/CCWC67433.2026.11393767">Deep Learning Perception for Quarry-Bot: A Lunar Dragline Excavator</a></li>
+    <li>IEEE CCWC 2023 &mdash; <a href="https://doi.org/10.1109/CCWC57344.2023.10099136">Cable-Driven Parallel Robot for Warehouse Monitoring Tasks</a></li>
+  </ul>
+  <div class="funding">
+    <div>
+      <h3>Fellowships</h3>
+      <ul>
+        <li><a href="https://www.hsru.org/in-the-news/inaugural-ascendr-fellowship-cohort">ASCEND<sup>R</sup> Fellowship</a>, 2026–2027</li>
+        <li>Nevada NASA Space Grant Graduate Research Opportunity Fellowship, 2023–2024</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Scholarships</h3>
+      <ul>
+        <li>Nevada Space Grant Undergraduate Scholarship, 2022–2023</li>
+        <li>Charlie Vaughan Scholarship</li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="wrap"><span>Zahir Castrejon</span><a href="#top">Back to top</a></footer>
 <script>
