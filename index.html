@@ -41,6 +41,13 @@ followSection();
 window.addEventListener('hashchange', followSection);
 </script>
 <style>
+.news-videos {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:16px 0 24px;padding:0}
+.news-videos a {display:block;font-size:17px;line-height:1.4}
+.news-videos img {display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:6px}
+@media(max-width:800px) {
+  .news-videos {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .news-videos a {font-size:16px}
+}
 #awards {margin-top:58px;padding-top:34px;border-top:1px solid #ccc}
 #awards h2 {font-size:clamp(30px,4vw,40px);margin-bottom:28px}
 #awards h3 {margin:0 0 12px;color:#000;font-size:21px;line-height:1.35}
@@ -86,8 +93,27 @@ window.addEventListener('hashchange', followSection);
     </div>
   </div>
 </section>
-<section class="news">
-  <h2>News Highlights</h2>
+<section id="news" class="news" aria-labelledby="news-title">
+  <h2 id="news-title">News Highlights</h2>
+  <p>[Dec. 2026] I posted two K10 Mini tests and two comparisons of simulated and measured cable robot trajectories on <a href="https://www.youtube.com/@MrSuperSasquatch1/videos">YouTube</a>.</p>
+  <ul class="news-videos">
+    <li><a href="https://www.youtube.com/watch?v=Gg7GwttUSYg">
+      <img src="https://i.ytimg.com/vi/Gg7GwttUSYg/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer">
+      K10 Mini lift
+    </a></li>
+    <li><a href="https://www.youtube.com/watch?v=7t7p_sYOfgs">
+      <img src="https://i.ytimg.com/vi/7t7p_sYOfgs/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer">
+      K10 Mini obstacle avoidance
+    </a></li>
+    <li><a href="https://www.youtube.com/watch?v=8j6SUYxxKxQ">
+      <img src="https://i.ytimg.com/vi/8j6SUYxxKxQ/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer">
+      Simulation vs. experiment with 25 cable segments
+    </a></li>
+    <li><a href="https://www.youtube.com/watch?v=Pu8TvYpf3js">
+      <img src="https://i.ytimg.com/vi/Pu8TvYpf3js/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer">
+      Simulation vs. experiment with 50 cable segments
+    </a></li>
+  </ul>
   <p>[Nov. 2026] I defended my Ph.D. dissertation in Mechanical Engineering at UNLV.</p>
   <p>[2026] Our paper on <a href="https://doi.org/10.1109/IROS61738.2026.11777610">radiological site inspection with Gamma-Bot</a> appeared in the proceedings of IEEE/RSJ IROS.</p>
   <p>[2026] Our work on <a href="https://doi.org/10.1109/CCWC67433.2026.11393767">deep learning for Quarry-Bot</a> received a Best Paper award at IEEE CCWC.</p>
