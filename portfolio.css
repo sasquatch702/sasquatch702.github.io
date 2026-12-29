@@ -15,6 +15,11 @@ button {border:0;background:none;font:inherit;padding:0}
 header {box-shadow:0 2px 6px #00000019}
 .index header {box-shadow:none}
 .masthead {min-height:148px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.identity {display:flex;align-items:center;gap:20px;min-width:0}
+.identity > div {min-width:0}
+.portrait {display:block;position:relative;flex:none;width:108px;aspect-ratio:1;overflow:hidden;border-radius:4px;cursor:zoom-in}
+/* Frame the face in the header while keeping the original photo available. */
+.portrait img {position:absolute;left:50%;top:50%;width:325%;height:auto;transform:translate(-48.5%,-46.7%)}
 .identity p {font-size:15px;margin-top:4px}
 .name a,nav a {color:#101010;text-decoration:none}
 nav {display:flex;gap:clamp(18px,2.3vw,32px);font-size:20px;flex-wrap:wrap}
@@ -70,6 +75,11 @@ video {display:block;width:min(100%,560px);margin-top:10px}
 figure img {width:100%;height:auto;display:block}
 figcaption {margin-top:14px}
 footer.wrap {border-top:1px solid #ccc;margin-top:72px;padding:22px 0 40px;display:flex;justify-content:space-between;font-size:15px}
+@media(min-width:961px) and (max-width:1120px) {
+  .identity {gap:14px}
+  .portrait {width:88px}
+  nav {font-size:18px;gap:16px}
+}
 @media(max-width:960px) {
   .masthead {min-height:0;flex-direction:column;align-items:flex-start;padding:28px 0 20px;gap:16px}
   nav {font-size:18px;gap:8px 26px}
@@ -80,6 +90,10 @@ footer.wrap {border-top:1px solid #ccc;margin-top:72px;padding:22px 0 40px;displ
   body {font-size:17px}
   h1,#about h2 {font-size:32px}
   .name,h2,body:not(.index) main h2 {font-size:24px}
+  .identity {gap:clamp(10px,3.3vw,16px);width:100%}
+  .portrait {width:clamp(60px,19vw,88px)}
+  .identity .name {font-size:clamp(19px,6vw,24px)}
+  .identity p {font-size:clamp(13px,3.6vw,15px);line-height:1.4}
   .masthead {padding:22px 0 15px;gap:14px}
   nav {width:100%;justify-content:space-between;font-size:clamp(14px,3.9vw,17px);gap:5px 8px}
   nav a {padding:4px 0}
