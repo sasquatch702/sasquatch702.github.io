@@ -10,6 +10,7 @@
 
 <link rel="stylesheet" href="portfolio.css?v=b1bc09f">
 <style>
+@media(max-width:720px){#floating-trash figure {margin-bottom:16px}}
 .identity .contact {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font:normal 15px/1.5 Arial,Helvetica,sans-serif}
 .identity .email {border:1px solid #bcc6d6;border-radius:4px;padding:3px 9px;text-decoration:none;overflow-wrap:anywhere}
 .identity .email:hover,.identity .email:focus-visible {border-color:currentColor;text-decoration:underline}
@@ -53,7 +54,7 @@
 <main class="wrap">
 <section id="projects">
 <h1>Projects</h1>
-<div class="jump"><a href="#quarry-bot">[Quarry-Bot]</a> <a href="#gamma-bot">[Gamma-Bot]</a> <a href="#k10-mini">[K10 Mini]</a> <a href="#lunar-rover">[Lunar rover]</a> <a href="#leg">[LEG]</a> <a href="#tesla-cdpr">[Tesla CDPR]</a></div>
+<div class="jump"><a href="#quarry-bot">[Quarry-Bot]</a> <a href="#gamma-bot">[Gamma-Bot]</a> <a href="#k10-mini">[K10 Mini]</a> <a href="#lunar-rover">[Lunar rover]</a> <a href="#leg">[LEG]</a> <a href="#floating-trash">[Floating trash]</a> <a href="#tesla-cdpr">[Tesla CDPR]</a></div>
 <article id="quarry-bot">
   <div class="trial" data-title="Quarry-Bot">
     <a class="photo" href="https://www.youtube.com/watch?v=3qI46oI5RwY" aria-label="Watch outdoor excavation, 1 minute 46 seconds">
@@ -138,6 +139,34 @@
     <p>I built a gripper that reaches below a hovering drone. Two tape springs extend the gripper, and a pinch mechanism closes around the object.</p>
     <div class="links"><a href="https://www.youtube.com/shorts/CIFRKKsIjG0">Pinch mechanism</a><a href="https://www.youtube.com/shorts/W67MzIc6R6o">LEGO prototype</a></div>
     <details><summary>Play outdoor flight test</summary><video controls playsinline preload="metadata" src="leg-flight.mp4" aria-label="Outdoor flight test with the Lightweight Extending Gripper"></video></details>
+  </div>
+</article>
+<article id="floating-trash">
+  <figure aria-label="Detection schematic">
+    <svg viewBox="0 0 352 198" role="img" aria-label="Schematic of a drone camera detecting a floating bag and packaging. Boxes mark the two objects." style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">
+      <rect width="352" height="198" fill="#dcefee"/>
+      <g stroke="#aed6d5" stroke-width="1.5" fill="none">
+        <path d="M0 26q18 8 36 0t36 0m63 5q18 8 36 0t36 0m70-12q18 8 36 0t39 0M0 149q18 8 36 0t36 0m40 8q18 8 36 0t36 0m92-9q18 8 38 0t38 0M15 85q18 7 32 0m79 11q18 8 36 0t36 0m104-17q18 7 50 0"/>
+        <ellipse cx="87" cy="101" rx="43" ry="13"/><ellipse cx="242" cy="106" rx="64" ry="21"/>
+      </g>
+      <g transform="rotate(-18 87 95)" stroke="#684534" stroke-width="1.5" stroke-linejoin="round">
+        <path fill="#ac6645" d="M70 77h34v38H70z"/><path fill="#fff4d6" d="M70 85h34v11H70z"/>
+      </g>
+      <g transform="rotate(15 242 92)" stroke="#285660" stroke-width="1.8" fill="#fff" stroke-linejoin="round">
+        <path d="M211 83l3-24h10l1 21q16 6 32 0l2-21h10l2 24 8 39q-37 12-74 0z"/>
+        <path fill="none" d="M215 88l5 20m42-19l-4 17m-28 17l4-8"/>
+      </g>
+      <path d="M57 66h60v59H57zM194 48h96v96h-96z" stroke-width="2" stroke="#125643" fill="none"/>
+      <path fill="#125643" d="M56 45h52v22H56zM193 27h52v22h-52z"/>
+      <g font-family="Arial, sans-serif" font-size="15" fill="white">
+        <text x="65" y="61">trash</text><text x="202" y="43">trash</text>
+        <text x="176" y="184" fill="#224950" text-anchor="middle" font-size="14">Detection schematic</text>
+      </g>
+    </svg>
+  </figure>
+  <div>
+    <h2>Detecting floating trash with a drone</h2>
+    <p>I used YOLOv3 to detect floating trash in drone footage. As debris drifts across the pool, the detector draws a box around each item and shows its confidence score.</p>
   </div>
 </article>
 <article id="tesla-cdpr">
