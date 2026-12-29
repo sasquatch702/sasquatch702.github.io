@@ -17,9 +17,9 @@ header {box-shadow:0 2px 6px #00000019}
 .masthead {min-height:148px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
 .identity {display:flex;align-items:center;gap:20px;min-width:0}
 .identity > div {min-width:0}
-.portrait {display:block;position:relative;flex:none;width:108px;aspect-ratio:1;overflow:hidden;border-radius:4px;cursor:zoom-in}
-/* Frame the face in the header while keeping the original photo available. */
-.portrait img {position:absolute;left:50%;top:50%;width:325%;height:auto;transform:translate(-48.5%,-46.7%)}
+.portrait {display:block;position:relative;flex:none;width:108px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;cursor:zoom-in}
+/* Keep the NASA logo and face in frame at every header size. */
+.portrait img {position:absolute;left:50%;top:50%;width:190%;height:auto;transform:translate(-45%,-34%)}
 .identity p {font-size:15px;margin-top:4px}
 .name a,nav a {color:#101010;text-decoration:none}
 nav {display:flex;gap:clamp(18px,2.3vw,32px);font-size:20px;flex-wrap:wrap}
