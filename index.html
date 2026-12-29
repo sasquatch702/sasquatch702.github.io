@@ -96,6 +96,13 @@ followSection();
 window.addEventListener('hashchange', followSection);
 </script>
 <style>
+.slide.with-loop {display:grid;grid-template-columns:minmax(0,1fr) 59.26%;grid-template-rows:100%;column-gap:2px;background:white}
+.slide.with-loop img {min-width:0;min-height:0}
+@media(max-width:720px) {
+  .gallery {aspect-ratio:16/9}
+  .slide.with-loop {display:block}
+  .slide.with-loop img:first-child {display:none}
+}
 .night-field img {object-position:50% 57.5%}
 .gallery .rotation {position:absolute;bottom:8px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#0009}
 .rotation::before {content:"";width:5px;height:14px;border-inline:3px solid currentColor}
@@ -147,11 +154,11 @@ window.addEventListener('hashchange', followSection);
 </header>
 <main class="wrap">
 <section class="gallery" aria-label="Robotics projects" aria-roledescription="carousel">
-  <a class="slide" href="projects.html#quarry-bot" aria-label="View Quarry-Bot project"><img src="quarry-field.jpg" alt="Quarry-Bot’s mobile base during a desert field test at sunset" fetchpriority="high"></a>
+  <a class="slide" data-loop="quarry-dig.gif" data-description="Quarry-Bot digs and lifts soil in a field test." href="projects.html#quarry-bot" aria-label="View Quarry-Bot project"><img src="quarry-field.jpg" alt="Quarry-Bot’s mobile base during a desert field test at sunset" fetchpriority="high"></a>
   <a class="slide night-field" id="quarry-night" href="quarry-bot-night.webp" aria-label="View the full nighttime photo of Quarry-Bot" hidden><img src="quarry-bot-night.webp" alt="Four mobile towers suspend Quarry-Bot’s digging bucket over the desert floor at night."></a>
-  <a class="slide" href="projects.html#k10-mini" aria-label="View K10 Mini project" hidden><img src="k10-terrain.jpg" alt="K10 Mini pulling a cable across loose terrain"></a>
-  <a class="slide" href="projects.html#gamma-bot" aria-label="View Gamma-Bot project" hidden><img src="gamma-lab.jpg" alt="Gamma-Bot in the lab alongside the virtual inspection site"></a>
-  <a class="slide" href="projects.html#leg" aria-label="View LEG project" hidden><img src="leg.jpg" alt="A drone lowering the Lightweight Extending Gripper toward a caution sign"></a>
+  <a class="slide" data-loop="k10-rock.gif" data-description="K10 Mini steers around a rock on a dirt test course." href="projects.html#k10-mini" aria-label="View K10 Mini project" hidden><img src="k10-terrain.jpg" alt="K10 Mini pulling a cable across loose terrain"></a>
+  <a class="slide" data-loop="gamma-cesium.gif" data-description="Gamma-Bot carries a detector over a marked cesium source." href="projects.html#gamma-bot" aria-label="View Gamma-Bot project" hidden><img src="gamma-lab.jpg" alt="Gamma-Bot in the lab alongside the virtual inspection site"></a>
+  <a class="slide" data-loop="leg-flight.gif" data-description="The drone lifts off and extends the gripper." href="projects.html#leg" aria-label="View LEG project" hidden><img src="leg.jpg" alt="A drone lowering the Lightweight Extending Gripper toward a caution sign"></a>
   <div id="gallery-controls" hidden>
     <button type="button" class="rotation" aria-label="Pause slideshow"></button>
     <button class="prev" aria-label="Previous slide"></button>
@@ -249,20 +256,48 @@ let current = 0;
 let timer;
 let playing = !reducedMotion.matches;
 
+// Keep the original field photo visible while the matching preview loads.
+function clearLoop(slide) {
+  slide.classList.remove('with-loop');
+  slide.querySelector('.demo')?.remove();
+}
+function playLoop(slide) {
+  if (!playing || !slide.dataset.loop) return;
+  const pending = slide.querySelector('.demo');
+  if (pending && !pending.hidden) return;
+  pending?.remove();
+  const image = new Image();
+  image.className = 'demo';
+  image.alt = slide.dataset.description;
+  image.hidden = true;
+  image.onload = () => {
+    if (slide !== slides[current] || !image.isConnected) return;
+    image.hidden = false;
+    slide.classList.add('with-loop');
+    scheduleSlide();
+  };
+  image.onerror = () => image.remove();
+  slide.append(image);
+  image.src = slide.dataset.loop;
+}
 function scheduleSlide() {
   clearTimeout(timer);
-  if (playing && !document.hidden) timer = setTimeout(() => show(current + 1), 5000);
+  if (!playing || document.hidden) return;
+  // Allow a complete 6.25–7 second GIF cycle before the next fade.
+  const delay = slides[current].dataset.loop ? 8000 : 5000;
+  timer = setTimeout(() => show(current + 1), delay);
 }
 function setPlaying(enabled) {
   playing = enabled;
+  if (playing) playLoop(slides[current]);
+  else slides.forEach(clearLoop);
   rotation.classList.toggle('paused', !playing);
   rotation.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
   scheduleSlide();
 }
 function show(index, animate = true) {
   const next = (index + slides.length) % slides.length;
-  scheduleSlide();
-  if (current === next) return;
+  if (current === next) return scheduleSlide();
   const previous = slides[current];
   const refocus = previous === document.activeElement;
   dots[current].setAttribute('aria-pressed', 'false');
@@ -272,18 +307,23 @@ function show(index, animate = true) {
   active.classList.remove('leaving');
   active.inert = false;
   active.hidden = false;
+  playLoop(active);
+  scheduleSlide();
   dots[current].setAttribute('aria-pressed', 'true');
   if (refocus) active.focus({preventScroll:true});
   previous.inert = true;
+  function finishSlide() {
+    if (previous === slides[current]) return;
+    previous.hidden = true;
+    previous.classList.remove('leaving');
+    clearLoop(previous);
+  }
   if (animate && !reducedMotion.matches) {
     previous.classList.add('leaving');
     const fade = previous.animate([{opacity:1}, {opacity:0}], {duration:550, easing:'ease-in-out'});
-    fade.onfinish = () => {
-      if (previous !== slides[current]) previous.hidden = true;
-      previous.classList.remove('leaving');
-    };
+    fade.onfinish = finishSlide;
   } else {
-    previous.hidden = true;
+    finishSlide();
   }
 }
 rotation.onclick = () => setPlaying(!playing);
