@@ -17,7 +17,7 @@ header {box-shadow:0 2px 6px #00000019}
 .masthead {min-height:148px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
 .identity {display:flex;align-items:center;gap:20px;min-width:0}
 .identity > div {min-width:0}
-.portrait {display:block;flex:none;width:128px;cursor:zoom-in}
+.portrait {display:block;flex:none;width:150px;cursor:zoom-in}
 .portrait img {display:block;width:100%;height:auto}
 .identity p {font-size:15px;margin-top:4px}
 .name a,nav a {color:#101010;text-decoration:none}
@@ -76,7 +76,7 @@ figcaption {margin-top:14px}
 footer.wrap {border-top:1px solid #ccc;margin-top:72px;padding:22px 0 40px;display:flex;justify-content:space-between;font-size:15px}
 @media(min-width:961px) and (max-width:1120px) {
   .identity {gap:14px}
-  .portrait {width:104px}
+  .portrait {width:120px}
   nav {font-size:18px;gap:16px}
 }
 @media(max-width:960px) {
@@ -90,8 +90,8 @@ footer.wrap {border-top:1px solid #ccc;margin-top:72px;padding:22px 0 40px;displ
   h1,#about h2 {font-size:32px}
   .name,h2,body:not(.index) main h2 {font-size:24px}
   .identity {gap:clamp(10px,3.3vw,16px);width:100%}
-  .portrait {width:clamp(72px,22.5vw,104px)}
-  .identity .name {font-size:clamp(19px,6vw,24px)}
+  .portrait {width:clamp(82px,26vw,120px)}
+  .identity .name {font-size:clamp(18px,5.7vw,24px)}
   .identity p {font-size:clamp(13px,3.6vw,15px);line-height:1.4}
   .masthead {padding:22px 0 15px;gap:14px}
   nav {width:100%;justify-content:space-between;font-size:clamp(14px,3.9vw,17px);gap:5px 8px}
@@ -113,4 +113,8 @@ footer.wrap {border-top:1px solid #ccc;margin-top:72px;padding:22px 0 40px;displ
   .photo {margin-bottom:16px}
   .research article {padding:16px}
   footer.wrap {margin-top:42px}
+}
+
+@media(max-width:350px) {
+  .projects .identity .email {padding-inline:4px;font-size:14px}
 }
