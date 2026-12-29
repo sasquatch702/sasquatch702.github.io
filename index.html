@@ -96,6 +96,15 @@ followSection();
 window.addEventListener('hashchange', followSection);
 </script>
 <style>
+.night-field img {object-position:50% 57.5%}
+.gallery .rotation {position:absolute;bottom:8px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#0009}
+.rotation::before {content:"";width:5px;height:14px;border-inline:3px solid currentColor}
+.rotation.paused::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;margin-left:10px}
+.slide.leaving {pointer-events:none;z-index:1}
+.gallery button,.gallery .dots {z-index:2}
+@media(max-width:720px) {
+  .night-field img {object-position:50% 66%}
+}
 .news-videos {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:16px 0 24px;padding:0}
 .news-videos a {display:block;font-size:17px;line-height:1.4}
 .news-videos img {display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:6px}
@@ -139,14 +148,17 @@ window.addEventListener('hashchange', followSection);
 <main class="wrap">
 <section class="gallery" aria-label="Robotics projects" aria-roledescription="carousel">
   <a class="slide" href="projects.html#quarry-bot" aria-label="View Quarry-Bot project"><img src="quarry-field.jpg" alt="Quarry-Bot’s mobile base during a desert field test at sunset" fetchpriority="high"></a>
+  <a class="slide night-field" id="quarry-night" href="quarry-bot-night.webp" aria-label="View the full nighttime photo of Quarry-Bot" hidden><img src="quarry-bot-night.webp" alt="Four mobile towers suspend Quarry-Bot’s digging bucket over the desert floor at night."></a>
   <a class="slide" href="projects.html#k10-mini" aria-label="View K10 Mini project" hidden><img src="k10-terrain.jpg" alt="K10 Mini pulling a cable across loose terrain"></a>
   <a class="slide" href="projects.html#gamma-bot" aria-label="View Gamma-Bot project" hidden><img src="gamma-lab.jpg" alt="Gamma-Bot in the lab alongside the virtual inspection site"></a>
   <a class="slide" href="projects.html#leg" aria-label="View LEG project" hidden><img src="leg.jpg" alt="A drone lowering the Lightweight Extending Gripper toward a caution sign"></a>
   <div id="gallery-controls" hidden>
+    <button type="button" class="rotation" aria-label="Pause slideshow"></button>
     <button class="prev" aria-label="Previous slide"></button>
     <button class="next" aria-label="Next slide"></button>
     <div class="dots">
     <button aria-label="Show Quarry-Bot" aria-pressed="true"></button>
+    <button aria-label="Show Quarry-Bot at night" aria-pressed="false"></button>
     <button aria-label="Show K10 Mini" aria-pressed="false"></button>
     <button aria-label="Show Gamma-Bot" aria-pressed="false"></button>
     <button aria-label="Show LEG" aria-pressed="false"></button>
@@ -231,16 +243,55 @@ window.addEventListener('hashchange', followSection);
 const gallery = document.querySelector('.gallery');
 const slides = gallery.querySelectorAll('.slide');
 const dots = gallery.querySelectorAll('.dots button');
+const rotation = gallery.querySelector('.rotation');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-function show(index) {
-  const refocus = slides[current] === document.activeElement;
-  slides[current].hidden = true;
-  dots[current].setAttribute('aria-pressed', 'false');
-  current = (index + slides.length) % slides.length;
-  slides[current].hidden = false;
-  dots[current].setAttribute('aria-pressed', 'true');
-  if (refocus) slides[current].focus({preventScroll:true});
+let timer;
+let playing = !reducedMotion.matches;
+
+function scheduleSlide() {
+  clearTimeout(timer);
+  if (playing && !document.hidden) timer = setTimeout(() => show(current + 1), 5000);
 }
+function setPlaying(enabled) {
+  playing = enabled;
+  rotation.classList.toggle('paused', !playing);
+  rotation.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+  scheduleSlide();
+}
+function show(index, animate = true) {
+  const next = (index + slides.length) % slides.length;
+  scheduleSlide();
+  if (current === next) return;
+  const previous = slides[current];
+  const refocus = previous === document.activeElement;
+  dots[current].setAttribute('aria-pressed', 'false');
+  current = next;
+  const active = slides[current];
+  active.getAnimations().forEach(animation => animation.cancel());
+  active.classList.remove('leaving');
+  active.inert = false;
+  active.hidden = false;
+  dots[current].setAttribute('aria-pressed', 'true');
+  if (refocus) active.focus({preventScroll:true});
+  previous.inert = true;
+  if (animate && !reducedMotion.matches) {
+    previous.classList.add('leaving');
+    const fade = previous.animate([{opacity:1}, {opacity:0}], {duration:550, easing:'ease-in-out'});
+    fade.onfinish = () => {
+      if (previous !== slides[current]) previous.hidden = true;
+      previous.classList.remove('leaving');
+    };
+  } else {
+    previous.hidden = true;
+  }
+}
+rotation.onclick = () => setPlaying(!playing);
+document.addEventListener('visibilitychange', scheduleSlide);
+reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches));
+gallery.addEventListener('focusin', event => {
+  if (event.target !== rotation && event.target.matches(':focus-visible')) setPlaying(false);
+});
 gallery.querySelector('.prev').onclick = () => show(current - 1);
 gallery.querySelector('.next').onclick = () => show(current + 1);
 dots.forEach((dot, i) => dot.onclick = () => show(i));
@@ -257,6 +308,9 @@ gallery.addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) show(current + (dx < 0 ? 1 : -1));
   start = null;
 }, {passive:true});
+const linkedSlide = Array.from(slides).findIndex(slide => slide.id && '#' + slide.id === location.hash);
+if (linkedSlide > 0) show(linkedSlide, false);
+setPlaying(playing);
 gallery.querySelector('#gallery-controls').hidden = false;
 </script>
 </body>
